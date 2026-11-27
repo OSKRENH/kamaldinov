@@ -28,6 +28,9 @@ const detailBack = document.querySelector('.detail-back');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const books = brandbookGallery(motion);
 const a5 = createA5Case(document.querySelector('#a5-case'), motion, field);
+const infographic = document.querySelector('#infographic-case');
+const infographicTemplate = document.querySelector('#infographic-template');
+const infographicTitle = 'Artificial Intelligence, Big Data, Machine Learning, and Deep Learning';
 const opening = createOpening({
   page, field, motion, selectSlide: showSlide,
   onLanding: (finalSlide) => {
@@ -177,10 +180,23 @@ function render(next, moveFocus = false) {
   const detail = view === 'detail';
   const active = document.activeElement;
   const a5Detail = detail && isA5(project);
-  const book = detail && !a5Detail ? bookFor(project) : null;
+  const infographicDetail = detail && project.title === infographicTitle;
+  const customDetail = a5Detail || infographicDetail;
+  const book = detail && !customDetail ? bookFor(project) : null;
   page.toggleAttribute('data-a5', a5Detail);
   if (a5Detail) a5.open(moveFocus);
   else a5.close();
+  page.toggleAttribute('data-infographic', infographicDetail);
+  infographic.hidden = !infographicDetail;
+  if (infographicDetail) {
+    if (!infographic.firstElementChild) {
+      infographic.append(infographicTemplate.content.cloneNode(true));
+    }
+    const pdfLink = infographic.querySelector('.infographic-source');
+    if (project.url) pdfLink.href = project.url;
+    pdfLink.hidden = !project.url;
+    infographic.scrollTop = 0;
+  }
   page.toggleAttribute('data-book', Boolean(book));
   if (book) books.open(book, project.title);
   else books.close();
@@ -192,9 +208,9 @@ function render(next, moveFocus = false) {
   categoryNav.inert = detail || (view === 'projects' && !directProjects);
   formatNav.inert = view !== 'formats' && !(view === 'projects' && !directProjects);
   projectNav.inert = view !== 'projects';
-  projectInfo.inert = !detail || Boolean(book) || a5Detail;
-  projectTitle.inert = !detail || a5Detail;
-  detailBack.inert = !detail || a5Detail;
+  projectInfo.inert = !detail || Boolean(book) || customDetail;
+  projectTitle.inert = !detail || customDetail;
+  detailBack.inert = !detail || customDetail;
   name.inert = detail;
   cv.inert = detail;
   intro.inert = detail;
@@ -220,7 +236,9 @@ function render(next, moveFocus = false) {
   showSlide(selected);
   schedule();
 
-  if (moveFocus && !a5Detail && (active?.closest('[inert]') || active?.closest('.a5-case') || active === document.body)) {
+  if (moveFocus && infographicDetail) {
+    infographic.querySelector('h1').focus({ preventScroll: true });
+  } else if (moveFocus && !a5Detail && (active?.closest('[inert], .a5-case, .infographic-case') || active === document.body)) {
     const target = { home: categoryNav, formats: formatNav, projects: projectNav }[view];
     focusTimer = setTimeout(() => {
       (detail ? projectTitle : target?.querySelector('a, button') || formatNav.querySelector('a'))?.focus({ preventScroll: true });
@@ -541,7 +559,7 @@ function install(data) {
     if (!project.cover) return { element: colorSlide(project), project, alt };
     const element = document.createElement('div');
     element.className = 'slide project-cover';
-    if (project.title === 'Artificial Intelligence, Big Data, Machine Learning, and Deep Learning') {
+    if (project.title === infographicTitle) {
       element.dataset.feature = 'ai';
     }
     const isPopolam = project.title === 'Пополам' && project.category === 'pets';
@@ -589,6 +607,13 @@ page.addEventListener('click', (event) => {
   }
   if (event.target.closest('[data-back]')) back();
 });
+infographic.addEventListener('click', (event) => {
+  const jump = event.target.closest('[data-infographic-jump]');
+  if (!jump) return;
+  const heading = document.getElementById(jump.dataset.infographicJump);
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+});
 function updateCarouselFocus() {
   const active = document.activeElement;
   carouselFocused = active?.matches(':focus-visible') && (controls.contains(active) || caption === active);
@@ -629,7 +654,7 @@ motion.addEventListener('change', () => { paused = motion.matches; if (motion.ma
 document.addEventListener('keydown', (event) => {
   if (cvDialog.open || books.zoom.open || a5.dialog.open || !route || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') back();
-  if (page.hasAttribute('data-a5')) return;
+  if (page.hasAttribute('data-a5') || page.hasAttribute('data-infographic')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     if (page.hasAttribute('data-book')) {
