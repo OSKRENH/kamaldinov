@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./opening.css?v=contrast-2">
   <link rel="stylesheet" href="./gallery-transitions.css?v=gallery-hit-1">
   <link rel="stylesheet" href="./gallery-interactions.css?v=a5-reader-1">
-  <link rel="stylesheet" href="./infographic-case.css?v=1">
-  <script type="module" src="./portfolio.js?v=infographic-1"></script>
+  <link rel="stylesheet" href="./infographic-case.css?v=2">
+  <script type="module" src="./portfolio.js?v=infographic-2"></script>
 </head>
 <body>
   <main class="portfolio" id="portfolio" data-view="home" data-opening="reel">
@@ -75,76 +75,79 @@
         <span>Иван Камальдинов</span>
         <button class="infographic-back" type="button" data-back>Назад</button>
       </header>
-      <div class="infographic-layout">
-        <div class="infographic-intro">
+      <section class="infographic-cover">
+        <div class="infographic-cover-copy">
           <p class="infographic-client">Singularity University</p>
           <h1 id="infographic-title" tabindex="-1">Инфографика об ИИ</h1>
-          <p>Как связаны искусственный интеллект, большие данные и машинное обучение.</p>
+          <p>Оригинальный дизайн и ручная вёрстка PDF — Иван Камальдинов.</p>
+          <button class="infographic-back" type="button" data-infographic-jump="infographic-original">Посмотреть исходный макет ↓</button>
+        </div>
+        <img src="./images/cases/ai/original-title.webp" width="1224" height="655" alt="Artificial Intelligence, Big Data, Machine Learning, and Deep Learning">
+      </section>
+
+      <figure class="infographic-hero">
+        <img src="./images/cases/ai/robot.webp" width="1518" height="811" alt="Робот на орбитальной платформе">
+        <figcaption>Иллюстрация из оригинального PDF</figcaption>
+      </figure>
+
+      <section class="infographic-proof" aria-labelledby="infographic-original">
+        <div class="infographic-proof-copy">
+          <h2 id="infographic-original" tabindex="-1">Отдельные детали, один длинный лист</h2>
+          <p>В оригинале я вручную собрал иллюстрации, пиктограммы, подписи и хронологию в один вертикальный макет. Для веб-кейса я взял ту же графику из PDF и показал её крупнее.</p>
           <a class="infographic-source" target="_blank" rel="noopener noreferrer">Открыть оригинал PDF ↗</a>
-          <nav class="infographic-nav" aria-label="Содержание кейса">
-            <button type="button" data-infographic-jump="infographic-concepts">Иконки ↓</button>
-            <button type="button" data-infographic-jump="infographic-illustrations">Иллюстрации ↓</button>
-          </nav>
         </div>
-        <div class="infographic-story">
-          <figure class="infographic-hero">
-            <img src="./images/cases/ai/robot.webp" width="1518" height="811" alt="Робот на орбитальной платформе">
+        <div class="infographic-proof-images">
+          <figure class="infographic-sheet">
+            <img src="./images/cases/ai/original-sheet.webp" width="216" height="2457" alt="Полный вертикальный макет инфографики Singularity University" loading="lazy">
+            <figcaption>Весь лист</figcaption>
           </figure>
-          <section aria-labelledby="infographic-concepts">
-            <h2 id="infographic-concepts" tabindex="-1">Как выглядят понятия</h2>
-            <div class="infographic-icons">
-              <figure>
-                <img src="./images/cases/ai/narrow-ai.webp" width="341" height="251" alt="" loading="lazy">
-                <figcaption>Узкий ИИ</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/strong-ai.webp" width="340" height="251" alt="" loading="lazy">
-                <figcaption>Сильный ИИ</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/cognitive-computing.webp" width="340" height="251" alt="" loading="lazy">
-                <figcaption>Когнитивные вычисления</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/machine-learning.webp" width="341" height="250" alt="" loading="lazy">
-                <figcaption>Машинное обучение</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/deep-learning.webp" width="340" height="250" alt="" loading="lazy">
-                <figcaption>Глубокое обучение</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/big-data.webp" width="340" height="250" alt="" loading="lazy">
-                <figcaption>Большие данные</figcaption>
-              </figure>
-            </div>
-          </section>
-          <section aria-labelledby="infographic-illustrations">
-            <h2 id="infographic-illustrations" tabindex="-1">Иллюстрации к главам</h2>
-            <div class="infographic-illustrations">
-              <figure class="infographic-wide">
-                <img src="./images/cases/ai/connected-devices.webp" width="1071" height="637" alt="Связанные устройства и кубы на изометрической платформе" loading="lazy">
-                <figcaption>Где мы встречаем ИИ</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/history.webp" width="850" height="633" alt="Вертикальный вычислительный модуль" loading="lazy">
-                <figcaption>История ИИ</figcaption>
-              </figure>
-              <figure>
-                <img src="./images/cases/ai/predictions.webp" width="896" height="532" alt="Полупрозрачные кубы вокруг вычислительной платформы" loading="lazy">
-                <figcaption>Прогнозы Рэя Курцвейла</figcaption>
-              </figure>
-              <figure class="infographic-wide">
-                <img src="./images/cases/ai/heroes-and-villains.webp" width="1216" height="629" alt="Две руки над стопкой незамкнутых колец" loading="lazy">
-                <figcaption>Герои и злодеи</figcaption>
-              </figure>
-            </div>
-          </section>
-          <footer class="infographic-end">
-            <button class="infographic-back" type="button" data-back>Назад</button>
-          </footer>
+          <figure class="infographic-detail">
+            <img src="./images/cases/ai/original-detail.webp" width="1395" height="806" alt="Два ряда пиктограмм с оригинальными подписями и пояснениями" loading="lazy">
+            <figcaption>Фрагмент вёрстки</figcaption>
+          </figure>
         </div>
-      </div>
+      </section>
+
+      <section class="infographic-concepts" aria-labelledby="infographic-concepts">
+        <h2 id="infographic-concepts">Шесть понятий в пиктограммах</h2>
+        <div class="infographic-concept-layout">
+          <div class="infographic-concept-choices" role="group" aria-label="Понятия из инфографики">
+            <button type="button" aria-pressed="true" data-icon="narrow-ai" data-description="Система, рассчитанная на конкретную задачу, например игру в шахматы.">Узкий ИИ</button>
+            <button type="button" aria-pressed="false" data-icon="strong-ai" data-description="Идея системы, которая могла бы решать широкий круг разных задач.">Сильный ИИ</button>
+            <button type="button" aria-pressed="false" data-icon="cognitive-computing" data-description="Системы, помогающие разбирать сложные задачи и находить закономерности в данных.">Когнитивные вычисления</button>
+            <button type="button" aria-pressed="false" data-icon="machine-learning" data-description="Методы, с помощью которых компьютер учится на примерах.">Машинное обучение</button>
+            <button type="button" aria-pressed="false" data-icon="deep-learning" data-description="Область машинного обучения, использующая многослойные нейронные сети.">Глубокое обучение</button>
+            <button type="button" aria-pressed="false" data-icon="big-data" data-description="Массивы данных, которые в том числе используют для обучения моделей.">Большие данные</button>
+          </div>
+          <figure class="infographic-concept-art">
+            <img src="./images/cases/ai/narrow-ai.webp" width="341" height="251" alt="" loading="lazy">
+            <figcaption aria-live="polite">Система, рассчитанная на конкретную задачу, например игру в шахматы.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="infographic-history" aria-labelledby="infographic-history">
+        <div>
+          <h2 id="infographic-history">Как развивался ИИ</h2>
+          <p>Четыре отметки из хронологии оригинала.</p>
+          <img src="./images/cases/ai/history.webp" width="850" height="633" alt="Иллюстрация к хронологии: вычислительный модуль" loading="lazy">
+        </div>
+        <ol class="infographic-timeline">
+          <li><time datetime="1950">1950</time><span>Тест Тьюринга</span></li>
+          <li><time datetime="1961">1961</time><span>Робот Unimate на производстве</span></li>
+          <li><time datetime="1997">1997</time><span>Deep Blue выигрывает матч у Гарри Каспарова</span></li>
+          <li><time datetime="2016">2016</time><span>AlphaGo выигрывает матч у Ли Седоля</span></li>
+        </ol>
+      </section>
+
+      <figure class="infographic-finale">
+        <img src="./images/cases/ai/heroes-and-villains.webp" width="1216" height="629" alt="Две руки над стопкой незамкнутых колец" loading="lazy">
+        <figcaption>Фрагмент главы «Герои и злодеи»</figcaption>
+      </figure>
+      <footer class="infographic-end">
+        <span>Singularity University</span>
+        <button class="infographic-back" type="button" data-back>К проектам</button>
+      </footer>
     </template>
   </main>
   <dialog id="a5-zoom" class="a5-zoom" aria-label="Страница руководства A5">

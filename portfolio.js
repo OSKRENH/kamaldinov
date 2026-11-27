@@ -609,10 +609,19 @@ page.addEventListener('click', (event) => {
 });
 infographic.addEventListener('click', (event) => {
   const jump = event.target.closest('[data-infographic-jump]');
-  if (!jump) return;
-  const heading = document.getElementById(jump.dataset.infographicJump);
-  heading.focus({ preventScroll: true });
-  heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+  if (jump) {
+    const heading = document.getElementById(jump.dataset.infographicJump);
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+  }
+
+  const concept = event.target.closest('[data-icon]');
+  if (!concept || concept.getAttribute('aria-pressed') === 'true') return;
+  infographic.querySelector('.infographic-concept-choices [aria-pressed="true"]')
+    .setAttribute('aria-pressed', 'false');
+  concept.setAttribute('aria-pressed', 'true');
+  infographic.querySelector('.infographic-concept-art img').src = './images/cases/ai/' + concept.dataset.icon + '.webp';
+  infographic.querySelector('.infographic-concept-art figcaption').textContent = concept.dataset.description;
 });
 function updateCarouselFocus() {
   const active = document.activeElement;
