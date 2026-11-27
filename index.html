@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./opening.css?v=contrast-2">
   <link rel="stylesheet" href="./gallery-transitions.css?v=gallery-hit-1">
   <link rel="stylesheet" href="./gallery-interactions.css?v=a5-reader-1">
-  <link rel="stylesheet" href="./infographic-case.css?v=2">
-  <script type="module" src="./portfolio.js?v=infographic-2"></script>
+  <link rel="stylesheet" href="./infographic-case.css?v=3">
+  <script type="module" src="./portfolio.js?v=infographic-3"></script>
 </head>
 <body>
   <main class="portfolio" id="portfolio" data-view="home" data-opening="reel">
@@ -71,18 +71,20 @@
     <section class="a5-case" id="a5-case" aria-label="A5. Фирменный стиль" hidden></section>
     <article class="infographic-case" id="infographic-case" aria-labelledby="infographic-title" hidden></article>
     <template id="infographic-template">
-      <header class="infographic-top">
-        <span>Иван Камальдинов</span>
-        <button class="infographic-back" type="button" data-back>Назад</button>
-      </header>
-      <section class="infographic-cover">
-        <div class="infographic-cover-copy">
-          <p class="infographic-client">Singularity University</p>
+      <div class="project-cover infographic-backdrop" aria-hidden="true"></div>
+      <section class="infographic-opening" aria-labelledby="infographic-title">
+        <header class="infographic-top">
           <h1 id="infographic-title" tabindex="-1">Инфографика об ИИ</h1>
+          <button class="infographic-back" type="button" data-back>Назад</button>
+        </header>
+        <div class="infographic-intro">
+          <p>Singularity University</p>
           <p>Оригинальный дизайн и ручная вёрстка PDF — Иван Камальдинов.</p>
           <button class="infographic-back" type="button" data-infographic-jump="infographic-original">Посмотреть исходный макет ↓</button>
         </div>
-        <img src="./images/cases/ai/original-title.webp" width="1224" height="655" alt="Artificial Intelligence, Big Data, Machine Learning, and Deep Learning">
+        <figure class="infographic-cover">
+          <img width="827" height="1750" alt="Обложка инфографики Singularity University">
+        </figure>
       </section>
 
       <figure class="infographic-hero">

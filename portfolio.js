@@ -192,6 +192,11 @@ function render(next, moveFocus = false) {
     if (!infographic.firstElementChild) {
       infographic.append(infographicTemplate.content.cloneNode(true));
     }
+    const cover = project.cover || './images/drive/ai-and-big-data-clean.webp';
+    const coverImage = infographic.querySelector('.infographic-cover img');
+    if (coverImage.getAttribute('src') !== cover) coverImage.src = cover;
+    infographic.querySelector('.infographic-backdrop').style
+      .setProperty('--preview', 'url(' + JSON.stringify(cover) + ')');
     const pdfLink = infographic.querySelector('.infographic-source');
     if (project.url) pdfLink.href = project.url;
     pdfLink.hidden = !project.url;
