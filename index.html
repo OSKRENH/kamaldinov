@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="./opening.css?v=contrast-2">
   <link rel="stylesheet" href="./gallery-transitions.css?v=gallery-hit-1">
   <link rel="stylesheet" href="./gallery-interactions.css?v=a5-reader-1">
-  <link rel="stylesheet" href="./infographic-case.css?v=3">
-  <script type="module" src="./portfolio.js?v=infographic-3"></script>
+  <link rel="stylesheet" href="./infographic-case.css?v=4">
+  <script type="module" src="./portfolio.js?v=infographic-4"></script>
 </head>
 <body>
   <main class="portfolio" id="portfolio" data-view="home" data-opening="reel">
@@ -71,85 +71,56 @@
     <section class="a5-case" id="a5-case" aria-label="A5. Фирменный стиль" hidden></section>
     <article class="infographic-case" id="infographic-case" aria-labelledby="infographic-title" hidden></article>
     <template id="infographic-template">
-      <div class="project-cover infographic-backdrop" aria-hidden="true"></div>
-      <section class="infographic-opening" aria-labelledby="infographic-title">
-        <header class="infographic-top">
-          <h1 id="infographic-title" tabindex="-1">Инфографика об ИИ</h1>
-          <button class="infographic-back" type="button" data-back>Назад</button>
-        </header>
-        <div class="infographic-intro">
-          <p>Singularity University</p>
-          <p>Оригинальный дизайн и ручная вёрстка PDF — Иван Камальдинов.</p>
-          <button class="infographic-back" type="button" data-infographic-jump="infographic-original">Посмотреть исходный макет ↓</button>
+      <div class="infographic-backdrop" aria-hidden="true"></div>
+      <header class="ai-nav"><span>Singularity University</span><button data-back>Назад</button></header>
+      <section class="ai-intro">
+        <div class="ai-copy">
+          <h1 id="infographic-title" tabindex="-1">Инфографика<br>об ИИ</h1>
+          <p>Иван Камальдинов<br>Дизайн и вёрстка, 2019</p>
         </div>
-        <figure class="infographic-cover">
-          <img width="827" height="1750" alt="Обложка инфографики Singularity University">
-        </figure>
+        <figure class="infographic-cover"><img src="./images/cases/ai/vector/orbit.svg" width="720" height="538" alt="Робот и планеты на орбитальной платформе"></figure>
+        <button class="ai-jump" data-infographic-jump="ai-index">Все разделы ↓</button>
       </section>
-
-      <figure class="infographic-hero">
-        <img src="./images/cases/ai/robot.webp" width="1518" height="811" alt="Робот на орбитальной платформе">
-        <figcaption>Иллюстрация из оригинального PDF</figcaption>
-      </figure>
-
-      <section class="infographic-proof" aria-labelledby="infographic-original">
-        <div class="infographic-proof-copy">
-          <h2 id="infographic-original" tabindex="-1">Отдельные детали, один длинный лист</h2>
-          <p>В оригинале я вручную собрал иллюстрации, пиктограммы, подписи и хронологию в один вертикальный макет. Для веб-кейса я взял ту же графику из PDF и показал её крупнее.</p>
-          <a class="infographic-source" target="_blank" rel="noopener noreferrer">Открыть оригинал PDF ↗</a>
+      <figure class="ai-macro ai-detail"><img loading="lazy" src="./images/cases/ai/vector/icons.svg" width="1020" height="490" alt="Сетка пиктограмм с английскими подписями"></figure>
+      <section class="ai-symbols">
+        <div class="ai-line"><h2>Пиктограммы</h2><span>01 — 06</span></div>
+        <div class="ai-grid">
+          <button type="button" data-meaning="Система, рассчитанная на конкретную задачу, например игру в шахматы." aria-pressed="true"><img loading="lazy" src="./images/cases/ai/vector/narrow-ai.svg" width="196" height="144" alt=""><span>Узкий ИИ</span></button>
+          <button type="button" data-meaning="Идея системы, которая могла бы решать широкий круг разных задач." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/strong-ai.svg" width="196" height="144" alt=""><span>Сильный ИИ</span></button>
+          <button type="button" data-meaning="Системы, помогающие разбирать сложные задачи и находить закономерности в данных." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/cognitive-computing.svg" width="196" height="144" alt=""><span>Когнитивные вычисления</span></button>
+          <button type="button" data-meaning="Методы, с помощью которых компьютер учится на примерах." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/machine-learning.svg" width="196" height="144" alt=""><span>Машинное обучение</span></button>
+          <button type="button" data-meaning="Область машинного обучения, использующая многослойные нейронные сети." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/deep-learning.svg" width="196" height="144" alt=""><span>Глубокое обучение</span></button>
+          <button type="button" data-meaning="Массивы данных, которые в том числе используют для обучения моделей." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/big-data.svg" width="196" height="144" alt=""><span>Большие данные</span></button>
         </div>
-        <div class="infographic-proof-images">
-          <figure class="infographic-sheet">
-            <img src="./images/cases/ai/original-sheet.webp" width="216" height="2457" alt="Полный вертикальный макет инфографики Singularity University" loading="lazy">
-            <figcaption>Весь лист</figcaption>
-          </figure>
-          <figure class="infographic-detail">
-            <img src="./images/cases/ai/original-detail.webp" width="1395" height="806" alt="Два ряда пиктограмм с оригинальными подписями и пояснениями" loading="lazy">
-            <figcaption>Фрагмент вёрстки</figcaption>
-          </figure>
-        </div>
+        <p aria-live="polite">Система, рассчитанная на конкретную задачу, например игру в шахматы.</p>
       </section>
-
-      <section class="infographic-concepts" aria-labelledby="infographic-concepts">
-        <h2 id="infographic-concepts">Шесть понятий в пиктограммах</h2>
-        <div class="infographic-concept-layout">
-          <div class="infographic-concept-choices" role="group" aria-label="Понятия из инфографики">
-            <button type="button" aria-pressed="true" data-icon="narrow-ai" data-description="Система, рассчитанная на конкретную задачу, например игру в шахматы.">Узкий ИИ</button>
-            <button type="button" aria-pressed="false" data-icon="strong-ai" data-description="Идея системы, которая могла бы решать широкий круг разных задач.">Сильный ИИ</button>
-            <button type="button" aria-pressed="false" data-icon="cognitive-computing" data-description="Системы, помогающие разбирать сложные задачи и находить закономерности в данных.">Когнитивные вычисления</button>
-            <button type="button" aria-pressed="false" data-icon="machine-learning" data-description="Методы, с помощью которых компьютер учится на примерах.">Машинное обучение</button>
-            <button type="button" aria-pressed="false" data-icon="deep-learning" data-description="Область машинного обучения, использующая многослойные нейронные сети.">Глубокое обучение</button>
-            <button type="button" aria-pressed="false" data-icon="big-data" data-description="Массивы данных, которые в том числе используют для обучения моделей.">Большие данные</button>
-          </div>
-          <figure class="infographic-concept-art">
-            <img src="./images/cases/ai/narrow-ai.webp" width="341" height="251" alt="" loading="lazy">
-            <figcaption aria-live="polite">Система, рассчитанная на конкретную задачу, например игру в шахматы.</figcaption>
-          </figure>
+      <section class="ai-section" aria-label="Хронология">
+        <button type="button" class="ai-panel" data-plate="2" aria-label="Увеличить раздел «Хронология»"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Хронология"></button>
+      </section>
+      <figure class="ai-macro ai-years"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Фрагмент хронологии с извилистой линией времени"></figure>
+      <figure class="ai-macro ai-hands"><img loading="lazy" src="./images/cases/ai/vector/fingers.svg" width="780" height="440" alt="Две руки удерживают светящиеся кольца"></figure>
+      <section class="ai-section" aria-label="Профессии и отрасли">
+        <button type="button" class="ai-panel" data-plate="5" aria-label="Увеличить раздел «Профессии и отрасли»"><img loading="lazy" src="./images/cases/ai/vector/plate5.svg" width="1200" height="1560" alt="Профессии и отрасли"></button>
+      </section>
+      <figure class="ai-macro"><img loading="lazy" src="./images/cases/ai/vector/circuit.svg" width="560" height="430" alt="Модули в изометрии"></figure>
+      <section class="ai-index">
+        <div class="ai-line"><h2 id="ai-index" tabindex="-1">Разделы</h2><a class="infographic-source" target="_blank" rel="noopener noreferrer">Открыть PDF ↗</a></div>
+        <div class="ai-proof">
+          <button type="button" class="ai-panel" data-plate="0" aria-label="Увеличить раздел «Искусственный интеллект»"><img loading="lazy" src="./images/cases/ai/vector/plate0.svg" width="1200" height="1985" alt="Искусственный интеллект"></button>
+          <button type="button" class="ai-panel" data-plate="1" aria-label="Увеличить раздел «ИИ в повседневной жизни»"><img loading="lazy" src="./images/cases/ai/vector/plate1.svg" width="1200" height="1215" alt="ИИ в повседневной жизни"></button>
+          <button type="button" class="ai-panel" data-plate="2" aria-label="Увеличить раздел «Хронология»"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Хронология"></button>
+          <button type="button" class="ai-panel" data-plate="3" aria-label="Увеличить раздел «Прогнозы Рэя Курцвейла»"><img loading="lazy" src="./images/cases/ai/vector/plate3.svg" width="1200" height="1290" alt="Прогнозы Рэя Курцвейла"></button>
+          <button type="button" class="ai-panel" data-plate="4" aria-label="Увеличить раздел «Герои и злодеи»"><img loading="lazy" src="./images/cases/ai/vector/plate4.svg" width="1200" height="1610" alt="Герои и злодеи"></button>
+          <button type="button" class="ai-panel" data-plate="5" aria-label="Увеличить раздел «Профессии и отрасли»"><img loading="lazy" src="./images/cases/ai/vector/plate5.svg" width="1200" height="1560" alt="Профессии и отрасли"></button>
+          <button type="button" class="ai-panel" data-plate="6" aria-label="Увеличить раздел «Экономика»"><img loading="lazy" src="./images/cases/ai/vector/plate6.svg" width="1200" height="1240" alt="Экономика"></button>
+          <button type="button" class="ai-panel" data-plate="7" aria-label="Увеличить раздел «Ожидания и опасения»"><img loading="lazy" src="./images/cases/ai/vector/plate7.svg" width="1200" height="1370" alt="Ожидания и опасения"></button>
         </div>
       </section>
-
-      <section class="infographic-history" aria-labelledby="infographic-history">
-        <div>
-          <h2 id="infographic-history">Как развивался ИИ</h2>
-          <p>Четыре отметки из хронологии оригинала.</p>
-          <img src="./images/cases/ai/history.webp" width="850" height="633" alt="Иллюстрация к хронологии: вычислительный модуль" loading="lazy">
-        </div>
-        <ol class="infographic-timeline">
-          <li><time datetime="1950">1950</time><span>Тест Тьюринга</span></li>
-          <li><time datetime="1961">1961</time><span>Робот Unimate на производстве</span></li>
-          <li><time datetime="1997">1997</time><span>Deep Blue выигрывает матч у Гарри Каспарова</span></li>
-          <li><time datetime="2016">2016</time><span>AlphaGo выигрывает матч у Ли Седоля</span></li>
-        </ol>
-      </section>
-
-      <figure class="infographic-finale">
-        <img src="./images/cases/ai/heroes-and-villains.webp" width="1216" height="629" alt="Две руки над стопкой незамкнутых колец" loading="lazy">
-        <figcaption>Фрагмент главы «Герои и злодеи»</figcaption>
-      </figure>
-      <footer class="infographic-end">
-        <span>Singularity University</span>
-        <button class="infographic-back" type="button" data-back>К проектам</button>
-      </footer>
+      <footer class="ai-line"><span>Singularity University, 2019</span><button data-back>К проектам</button></footer>
+      <dialog class="ai-reader" aria-label="Разделы инфографики">
+        <div><button data-step="-1" aria-label="Предыдущий раздел">←</button><span></span><button data-step="1" aria-label="Следующий раздел">→</button><button data-close>Закрыть</button></div>
+        <img alt="">
+      </dialog>
     </template>
   </main>
   <dialog id="a5-zoom" class="a5-zoom" aria-label="Страница руководства A5">

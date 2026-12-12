@@ -187,16 +187,12 @@ function render(next, moveFocus = false) {
   if (a5Detail) a5.open(moveFocus);
   else a5.close();
   page.toggleAttribute('data-infographic', infographicDetail);
+  if (!infographicDetail) infographic.querySelector('dialog[open]')?.close();
   infographic.hidden = !infographicDetail;
   if (infographicDetail) {
     if (!infographic.firstElementChild) {
       infographic.append(infographicTemplate.content.cloneNode(true));
     }
-    const cover = project.cover || './images/drive/ai-and-big-data-clean.webp';
-    const coverImage = infographic.querySelector('.infographic-cover img');
-    if (coverImage.getAttribute('src') !== cover) coverImage.src = cover;
-    infographic.querySelector('.infographic-backdrop').style
-      .setProperty('--preview', 'url(' + JSON.stringify(cover) + ')');
     const pdfLink = infographic.querySelector('.infographic-source');
     if (project.url) pdfLink.href = project.url;
     pdfLink.hidden = !project.url;
@@ -620,14 +616,43 @@ infographic.addEventListener('click', (event) => {
     heading.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
   }
 
-  const concept = event.target.closest('[data-icon]');
-  if (!concept || concept.getAttribute('aria-pressed') === 'true') return;
-  infographic.querySelector('.infographic-concept-choices [aria-pressed="true"]')
-    .setAttribute('aria-pressed', 'false');
-  concept.setAttribute('aria-pressed', 'true');
-  infographic.querySelector('.infographic-concept-art img').src = './images/cases/ai/' + concept.dataset.icon + '.webp';
-  infographic.querySelector('.infographic-concept-art figcaption').textContent = concept.dataset.description;
+  const icon = event.target.closest('[data-meaning]');
+  if (icon) {
+    infographic.querySelector('[data-meaning][aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+    icon.setAttribute('aria-pressed', 'true');
+    infographic.querySelector('.ai-symbols p').textContent = icon.dataset.meaning;
+  }
+  const reader = infographic.querySelector('dialog');
+  const plate = event.target.closest('[data-plate]');
+  const step = event.target.closest('[data-step]');
+  if (plate) {
+    showPlate(Number(plate.dataset.plate));
+    reader.showModal();
+  } else if (step) showPlate(plateIndex + Number(step.dataset.step));
+  else if (event.target.closest('[data-close]') || event.target === reader) reader.close();
 });
+
+let plateIndex = 0;
+function showPlate(index) {
+  const reader = infographic.querySelector('dialog');
+  const plates = infographic.querySelectorAll('.ai-proof img');
+  plateIndex = (index + plates.length) % plates.length;
+  const source = infographic.querySelector('.ai-proof [data-plate="' + plateIndex + '"] img');
+  const image = reader.querySelector('img');
+  image.src = source.src;
+  image.alt = source.alt;
+  reader.querySelector('span').textContent = (plateIndex + 1) + ' / ' + plates.length;
+  reader.scrollTop = 0;
+}
+infographic.addEventListener('keydown', event => {
+  if (!event.target.closest('.ai-reader')) return;
+  event.stopPropagation();
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPlate(plateIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+
 function updateCarouselFocus() {
   const active = document.activeElement;
   carouselFocused = active?.matches(':focus-visible') && (controls.contains(active) || caption === active);
