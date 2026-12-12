@@ -28,6 +28,8 @@ const cvDialog = document.querySelector('#cv');
 const detailBack = document.querySelector('.detail-back');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const books = brandbookGallery(motion);
+const city = document.querySelector('.etalon');
+let closeCity;
 const a5 = createA5Case(document.querySelector('#a5-case'));
 const finance = createFinanceCase(document.querySelector('#finance-case'));
 const infographic = document.querySelector('#infographic-case');
@@ -184,7 +186,19 @@ function render(next, moveFocus = false) {
   const a5Detail = detail && isA5(project);
   const infographicDetail = detail && project.title === infographicTitle;
   const financeDetail = detail && isFinance(project);
-  const customDetail = a5Detail || infographicDetail || financeDetail;
+  const outdoor = detail && category === 'advertising' && project.title === 'Эталон';
+  page.toggleAttribute('data-city', outdoor);
+  if (outdoor && city.hidden) {
+    city.hidden = false;
+    import('./city/show.js?v=1').then(({ mount }) => {
+      if (!city.hidden && !closeCity) closeCity = mount(city, moveFocus);
+    });
+  } else if (!outdoor && !city.hidden) {
+    city.hidden = true;
+    closeCity?.();
+    closeCity = null;
+  }
+  const customDetail = outdoor || a5Detail || infographicDetail || financeDetail;
   page.toggleAttribute('data-finance', financeDetail);
   if (financeDetail) finance.open(project, moveFocus);
   else finance.close();
@@ -245,7 +259,7 @@ function render(next, moveFocus = false) {
 
   if (moveFocus && infographicDetail) {
     infographic.querySelector('h1').focus({ preventScroll: true });
-  } else if (moveFocus && !customDetail && (active?.closest('[inert], .a5-case, .infographic-case, .finance-case') || active === document.body)) {
+  } else if (moveFocus && !customDetail && (active?.closest('[inert], .etalon, .a5-case, .infographic-case, .finance-case') || active === document.body)) {
     const target = { home: categoryNav, formats: formatNav, projects: projectNav }[view];
     focusTimer = setTimeout(() => {
       (detail ? projectTitle : target?.querySelector('a, button') || formatNav.querySelector('a'))?.focus({ preventScroll: true });
@@ -699,7 +713,7 @@ motion.addEventListener('change', () => { paused = motion.matches; if (motion.ma
 document.addEventListener('keydown', (event) => {
   if (cvDialog.open || books.zoom.open || a5.dialog.open || !route || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') back();
-  if (page.hasAttribute('data-a5') || page.hasAttribute('data-infographic') || page.hasAttribute('data-finance')) return;
+  if (!city.hidden || page.hasAttribute('data-a5') || page.hasAttribute('data-infographic') || page.hasAttribute('data-finance')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     if (page.hasAttribute('data-book')) {
