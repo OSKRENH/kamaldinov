@@ -1,5 +1,5 @@
 import { createFinanceCase, isFinance } from './finance-case.js?v=2';
-import { createA5Case, isA5 } from './a5-case.js?v=3';
+import { createA5Case, isA5 } from './a5-case.js?v=studio-1';
 import { categories, normalize } from './admin/model.js';
 import { bookFor, brandbookGallery } from './brandbooks.js?v=1';
 import { createOpening } from './opening.js?v=9';
@@ -28,7 +28,7 @@ const cvDialog = document.querySelector('#cv');
 const detailBack = document.querySelector('.detail-back');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const books = brandbookGallery(motion);
-const a5 = createA5Case(document.querySelector('#a5-case'), motion, field);
+const a5 = createA5Case(document.querySelector('#a5-case'));
 const finance = createFinanceCase(document.querySelector('#finance-case'));
 const infographic = document.querySelector('#infographic-case');
 const infographicTemplate = document.querySelector('#infographic-template');
