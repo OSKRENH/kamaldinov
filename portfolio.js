@@ -1,3 +1,4 @@
+import { createFinanceCase, isFinance } from './finance-case.js?v=1';
 import { createA5Case, isA5 } from './a5-case.js?v=3';
 import { categories, normalize } from './admin/model.js';
 import { bookFor, brandbookGallery } from './brandbooks.js?v=1';
@@ -28,6 +29,7 @@ const detailBack = document.querySelector('.detail-back');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const books = brandbookGallery(motion);
 const a5 = createA5Case(document.querySelector('#a5-case'), motion, field);
+const finance = createFinanceCase(document.querySelector('#finance-case'));
 const infographic = document.querySelector('#infographic-case');
 const infographicTemplate = document.querySelector('#infographic-template');
 const infographicTitle = 'Artificial Intelligence, Big Data, Machine Learning, and Deep Learning';
@@ -181,7 +183,11 @@ function render(next, moveFocus = false) {
   const active = document.activeElement;
   const a5Detail = detail && isA5(project);
   const infographicDetail = detail && project.title === infographicTitle;
-  const customDetail = a5Detail || infographicDetail;
+  const financeDetail = detail && isFinance(project);
+  const customDetail = a5Detail || infographicDetail || financeDetail;
+  page.toggleAttribute('data-finance', financeDetail);
+  if (financeDetail) finance.open(project, moveFocus);
+  else finance.close();
   const book = detail && !customDetail ? bookFor(project) : null;
   page.toggleAttribute('data-a5', a5Detail);
   if (a5Detail) a5.open(moveFocus);
@@ -239,7 +245,7 @@ function render(next, moveFocus = false) {
 
   if (moveFocus && infographicDetail) {
     infographic.querySelector('h1').focus({ preventScroll: true });
-  } else if (moveFocus && !a5Detail && (active?.closest('[inert], .a5-case, .infographic-case') || active === document.body)) {
+  } else if (moveFocus && !customDetail && (active?.closest('[inert], .a5-case, .infographic-case, .finance-case') || active === document.body)) {
     const target = { home: categoryNav, formats: formatNav, projects: projectNav }[view];
     focusTimer = setTimeout(() => {
       (detail ? projectTitle : target?.querySelector('a, button') || formatNav.querySelector('a'))?.focus({ preventScroll: true });
@@ -693,7 +699,7 @@ motion.addEventListener('change', () => { paused = motion.matches; if (motion.ma
 document.addEventListener('keydown', (event) => {
   if (cvDialog.open || books.zoom.open || a5.dialog.open || !route || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') back();
-  if (page.hasAttribute('data-a5') || page.hasAttribute('data-infographic')) return;
+  if (page.hasAttribute('data-a5') || page.hasAttribute('data-infographic') || page.hasAttribute('data-finance')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     if (page.hasAttribute('data-book')) {
