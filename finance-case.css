@@ -25,11 +25,6 @@
 .fin-3 { --tint:#84d5ff }
 .fin-4 { --tint:#ffc661 }
 .fin-5 { --tint:#aaa6fa }
-.fin-stage {
-  display:grid; place-items:center; padding:7svh 0;
-  background:radial-gradient(ellipse at 75% 15%,#ffffff72,transparent 61%),linear-gradient(125deg,#ffffff33,transparent),var(--tint);
-}
-.fin-page { width:min(73vw,66.45svh); background:#fff }
 .fin-cut {
   position:relative; width:100%; aspect-ratio:1.9; overflow:hidden; background:white;
   --angle:-10deg; --zoom:170%; --x:50%; --y:50%; --drift:4%;
@@ -41,10 +36,8 @@
 }
 .fin-cut-1 { --zoom:148%; --x:52%; --y:46%; --angle:-13deg; background:#ff3c20 }
 .fin-cut-9 { --zoom:178%; --y:67%; --angle:8deg }
-.fin-cut-13 { --zoom:177%; --y:27%; --angle:-9deg }
 .fin-cut-16 { --zoom:135%; --x:60%; --y:43%; --angle:0deg; --drift:1% }
 .fin-cut-21 { --zoom:182%; --y:34%; --x:36%; --angle:-13deg }
-.fin-cut-26 { --zoom:215%; --x:51%; --y:46%; --angle:12deg }
 .fin-cut-32 { --zoom:137%; --y:35%; --angle:0deg; --drift:1% }
 .fin-icons { width:100%; padding:6vw 17vw; background:#f3f2ff; overflow:hidden }
 .finance-case footer {
@@ -66,15 +59,11 @@
 .fin-reader [data-turn],.fin-reader [data-zoom] { font-size:24px }
 .fin-reader [data-dismiss] { margin-left:auto; text-decoration:underline }
 @media (max-aspect-ratio:1/1) {
-  .fin-stage { padding:10vw 0 }
-  .fin-page { width:78% }
   .fin-cut { aspect-ratio:1.15 }
   .fin-cut-1 { --zoom:206%; --x:38%; --y:45% }
   .fin-cut-9 { --zoom:202%; --y:67% }
-  .fin-cut-13 { --zoom:241%; --y:27%; --x:36% }
   .fin-cut-16 { --zoom:183%; --x:62% }
   .fin-cut-21 { --zoom:225%; --x:28%; --y:34% }
-  .fin-cut-26 { --zoom:250% }
   .fin-cut-32 { --zoom:164%; --y:33% }
   .fin-icons { padding:9vw 2vw }
   .finance-case footer { padding-block:9vw }
@@ -100,8 +89,74 @@
   @supports (animation-timeline:view()) {
     .fin-cut { view-timeline-name:--fin-cut }
     .fin-cut img { animation:fin-scan linear both; animation-timeline:--fin-cut }
-    .fin-page,.fin-icons img {
+    .fin-series .fin-leaf,.fin-icons img {
       animation:fin-reveal linear both; animation-timeline:view(); animation-range:entry 0% entry 75%;
     }
   }
 }
+.fin-series,.fin-blue,.fin-strip {
+  background:linear-gradient(135deg,#fff5,transparent 70%),var(--tint);
+  padding:6vw; display:grid; align-items:center; gap:3vw;
+}
+.fin-leaf { display:block; width:100%; min-width:0; background:#fff }
+.fin-asymmetric { grid-template-columns:1.55fr 1fr; padding-inline:12vw; gap:2.4vw 6vw }
+.fin-asymmetric .fin-leaf:first-child { grid-row:span 2 }
+.fin-5 .fin-asymmetric { direction:rtl }
+.fin-three { grid-template-columns:repeat(3,1fr); align-items:start; padding-inline:4vw }
+.fin-three .fin-leaf:nth-child(2) { margin-top:7vw }
+.fin-feature { place-items:center; background:#fff; padding:2vw 0 }
+.fin-feature .fin-leaf { width:min(88%,73svh) }
+.fin-portraits { display:grid; grid-template-columns:repeat(3,1fr); padding:3vw 5vw; gap:3vw; background:#fff0eb }
+.fin-vignette { overflow:hidden; position:relative; mix-blend-mode:multiply }
+.fin-fragment { position:absolute; width:var(--size); left:var(--left); top:var(--top) }
+.fin-blue { grid-template-columns:39% 61%; padding:0; gap:0 }
+.fin-blue .fin-leaf { width:82%; margin:auto }
+.fin-blue .fin-cut { aspect-ratio:1.05 }
+.fin-strip { display:block; padding:5vw 0 2vw }
+.fin-track {
+  display:flex; gap:2.5vw; overflow-x:auto; scroll-snap-type:x mandatory;
+  padding-inline:5vw; scroll-padding-inline:5vw; scrollbar-width:none; overscroll-behavior-x:contain;
+}
+.fin-track::-webkit-scrollbar { display:none }
+.fin-track .fin-leaf { flex:0 0 min(28vw,57svh); scroll-snap-align:start }
+.fin-controls { display:flex; align-items:center; justify-content:space-between; margin:1.5vw 5vw 0; font-size:max(15px,1.15vw) }
+.fin-controls button { font-size:clamp(28px,2.7vw,50px); min-width:44px; min-height:44px }
+.fin-controls button:first-child { text-align:left }
+.fin-controls button:last-child { text-align:right }
+.fin-final-pair { background:#ffdfd2; grid-template-columns:1fr 1fr; gap:5vw; padding:6vw 10vw; align-items:start }
+.fin-final-pair button:last-child { margin-top:11vw }
+.fin-end .fin-vignette { width:min(70vw,85svh); margin:4vw auto 0 }
+.fin-all { width:100%; padding:var(--gutter); display:flex; justify-content:space-between; align-items:center; background:#ff492b; color:#111; font-size:var(--site-title) }
+@media(max-aspect-ratio:1/1) {
+  .fin-asymmetric { padding:8vw 4vw; gap:3vw; grid-template-columns:1.7fr 1fr }
+  .fin-three { grid-template-columns:1fr 1fr; padding:7vw 5vw; gap:4vw }
+  .fin-three .fin-leaf:first-child { grid-column:span 2; width:74%; justify-self:center }
+  .fin-three .fin-leaf:nth-child(2) { margin:0 }
+  .fin-feature { padding:0 }
+  .fin-feature .fin-leaf { width:100% }
+  .fin-portraits { padding:9vw 2vw; gap:1vw }
+  .fin-blue { grid-template-columns:1fr; padding-top:9vw; gap:9vw }
+  .fin-blue .fin-leaf { width:76% }
+  .fin-blue .fin-cut { aspect-ratio:1.17 }
+  .fin-track { gap:4vw; padding-inline:7vw; scroll-padding-inline:7vw }
+  .fin-track .fin-leaf { flex-basis:73vw }
+  .fin-strip { padding:9vw 0 4vw }
+  .fin-controls { margin:3vw 7vw 0 }
+  .fin-final-pair { padding:8vw 4vw; gap:3vw }
+  .fin-end .fin-vignette { width:91vw }
+}
+@keyframes fin-pop { from { opacity:.15; translate:0 15%; scale:.88 } }
+@keyframes fin-ride { from { translate:-16% 0 } to { translate:12% 0 } }
+@media(prefers-reduced-motion:no-preference) {
+  .fin-track { scroll-behavior:smooth }
+  @supports (animation-timeline:view()) {
+    .fin-portraits .fin-vignette {
+      animation:fin-pop linear both; animation-timeline:view(); animation-range:entry 0% entry 65%;
+    }
+    .fin-portraits .fin-vignette:nth-child(2) { animation-range:entry 15% entry 80% }
+    .fin-portraits .fin-vignette:last-child { animation-range:entry 30% entry 95% }
+    .fin-end { overflow:hidden }
+    .fin-end .fin-vignette { animation:fin-ride linear both; animation-timeline:view(); animation-range:entry 0% cover 65% }
+  }
+}
+.fin-end .fin-vignette { mask-image:linear-gradient(90deg,transparent 15%,#000 24%,#000 92%,transparent); margin-bottom:4vw }
