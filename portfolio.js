@@ -175,6 +175,32 @@ function renderMenus(next) {
 }
 
 let focusTimer;
+const isAurix = (p) => p?.category === 'identity' && p.title === 'AURIX';
+let aurixFrame;
+function showAurix(open) {
+  if (!open) {
+    if (aurixFrame) {
+      aurixFrame.remove();
+      aurixFrame = null;
+      page.inert = false;
+    }
+    return;
+  }
+  if (aurixFrame) return;
+  const f = document.createElement("iframe");
+  f.title = 'AURIX';
+  f.allow = "autoplay; fullscreen";
+  f.src = "./aurix/index.html?embed=1";
+  f.style.cssText = "position:fixed;inset:0;z-index:500;width:100%;height:100%;border:0;background:#1f0048";
+  f.addEventListener("load", () => { if (f.isConnected) f.focus({ preventScroll: true }); });
+  aurixFrame = f;
+  page.inert = true;
+  document.body.append(f);
+}
+window.addEventListener("message", (e) => {
+  if (aurixFrame && e.source === aurixFrame.contentWindow && e.origin === location.origin && e.data === "aurix:back") back();
+});
+
 function render(next, moveFocus = false) {
   galleryInteractions.reset();
   if (next.view !== 'home' && page.hasAttribute('data-opening')) opening.cancel();
@@ -198,7 +224,9 @@ function render(next, moveFocus = false) {
     closeCity?.();
     closeCity = null;
   }
-  const customDetail = outdoor || a5Detail || infographicDetail || financeDetail;
+  const aurixDetail = detail && isAurix(project);
+  showAurix(aurixDetail);
+  const customDetail = aurixDetail || outdoor || a5Detail || infographicDetail || financeDetail;
   page.toggleAttribute('data-finance', financeDetail);
   if (financeDetail) finance.open(project, moveFocus);
   else finance.close();
@@ -568,6 +596,7 @@ function install(data) {
   homeIntro = data.intro;
   const ids = new Map();
   projects = data.projects.map((project) => {
+    if (isAurix(project)) project = { ...project, cover: new URL('./aurix/media/cover.webp', location.href).href };
     const base = project.title.toLocaleLowerCase('ru').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'project';
     const key = path(project.category, project.subcategory, base);
     const count = (ids.get(key) || 0) + 1;
@@ -711,7 +740,7 @@ window.addEventListener('popstate', () => render(readRoute(), true));
 document.addEventListener('visibilitychange', schedule);
 motion.addEventListener('change', () => { paused = motion.matches; if (motion.matches) opening.cancel(); schedule(); });
 document.addEventListener('keydown', (event) => {
-  if (cvDialog.open || books.zoom.open || a5.dialog.open || !route || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (aurixFrame || cvDialog.open || books.zoom.open || a5.dialog.open || !route || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'Escape') back();
   if (!city.hidden || page.hasAttribute('data-a5') || page.hasAttribute('data-infographic') || page.hasAttribute('data-finance')) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {

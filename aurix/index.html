@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru" data-tone="ink" data-stage="reel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f0048">
+  <title>AURIX — Иван Камальдинов</title>
+  <meta name="description" content="Визуальная коммуникация AURIX. Тиснение, печатные издания, фирменные предметы и наружная реклама. Портфолио Ивана Камальдинова.">
+  <link rel="icon" href="media/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="media/reel.webp" as="image" media="(min-aspect-ratio: 1/1)">
+  <link rel="preload" href="media/reel-v.webp" as="image" media="(max-aspect-ratio: 1/1)">
+  <link rel="stylesheet" href="case.css">
+  <script defer src="scenes.js"></script>
+  <script defer src="case.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 3.8v16.4m9-16.4v16.4" stroke-width="3.3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.4v17.2L20 12z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M2 8v8h4l6 5V3L6 8zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 8v8h4l6 5V3L6 8zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M3 14v6h6m6 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v6H3m18 0h-6V4M3 14h6v6m6 0v-6h6"/></symbol>
+  </svg>
+
+  <main id="case" aria-label="Кейс AURIX">
+    <div id="stage"></div>
+    <button id="surface" type="button" aria-label="Пауза" tabindex="-1"></button>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="masthead">
+      <h1>AURIX</h1>
+      <a id="back" class="under" href="https://oskrenh.github.io/kamaldinov/#/identity">Назад</a>
+    </header>
+    <p id="issue" class="issue" role="alert" hidden>Не удалось загрузить файл. <button id="reload" class="under">Повторить</button></p>
+
+    <footer id="film-controls" class="foot">
+      <div class="transport">
+        <button id="run" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+        <span class="time" aria-hidden="true"><span id="clock">0:00</span><span class="total"> / 0:46</span></span>
+        <input id="seek" type="range" min="0" max="46" step="0.04" value="0" aria-label="Позиция в шоуриле" aria-valuetext="0 секунд">
+        <button id="speaker" class="icon" aria-label="Включить звук"><svg><use href="#mute"/></svg></button>
+        <button id="full" class="icon" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
+      </div>
+      <button id="explore" class="express">К деталям <svg class="down"><use href="#arrow"/></svg></button>
+    </footer>
+
+    <footer id="details" class="foot" hidden>
+      <div class="subject">
+        <h2 id="subject"></h2>
+        <p id="detail-note"></p>
+      </div>
+      <div class="options">
+        <button id="item-play" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+        <button id="enlarge" class="icon" aria-label="Увеличить"><svg><use href="#plus"/></svg></button>
+        <nav id="variants" aria-label="Варианты"></nav>
+        <div id="stepper">
+          <button id="left" class="icon" aria-label="Предыдущий вариант"><svg class="left"><use href="#arrow"/></svg></button>
+          <span id="selected"></span>
+          <button id="right" class="icon" aria-label="Следующий вариант"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <button id="read" class="under" hidden>Листать</button>
+        <button id="replay" class="under" hidden>Смотреть шоурил</button>
+      </div>
+      <nav class="navigation" aria-label="Навигация по кейсу">
+        <button id="contents">Содержание</button>
+        <button class="icon" id="prev" aria-label="Предыдущая сцена"><svg class="up"><use href="#arrow"/></svg></button>
+        <button class="icon" id="next" aria-label="Следующая сцена"><svg class="down"><use href="#arrow"/></svg></button>
+      </nav>
+    </footer>
+    <div class="sr" id="announcement" role="status" aria-atomic="true"></div>
+  </main>
+
+  <dialog id="index" aria-labelledby="index-name">
+    <header class="masthead"><h2 id="index-name">Содержание</h2><button class="under dismiss">Закрыть</button></header>
+    <nav id="chapters" aria-label="Сцены AURIX"></nav>
+    <div id="sample" aria-hidden="true"></div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <header class="viewer-head"><h2 id="view-title"></h2><button class="under dismiss">Закрыть</button></header>
+    <div id="focus-zone" tabindex="0" aria-label="Увеличение и просмотр деталей">
+      <figure id="paper"></figure>
+    </div>
+    <footer class="viewer-foot">
+      <div id="locator" aria-live="polite"></div>
+      <div class="page-keys">
+        <button class="icon" id="earlier" aria-label="Предыдущий разворот"><svg class="left"><use href="#arrow"/></svg></button>
+        <span id="folio"></span>
+        <button class="icon" id="later" aria-label="Следующий разворот"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <button id="zoom" class="zoom"><span>Увеличить</span> <svg><use href="#plus"/></svg></button>
+    </footer>
+  </dialog>
+  <noscript><p>Для интерактивного просмотра нужен JavaScript. <a class="under" href="media/reel.mp4">Открыть шоурил</a></p></noscript>
+</body>
+</html>

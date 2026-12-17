@@ -119,6 +119,15 @@
       "url": "https://drive.google.com/file/d/1qHHU7WqpdFpI6CMGqPctaiGXM8RO0qOd/view?usp=drivesdk"
     },
     {
+      "title": "AURIX",
+      "client": "AURIX",
+      "category": "identity",
+      "subcategory": "Мерч",
+      "description": "Издания, фирменные предметы и наружная реклама.",
+      "cover": "https://oskrenh.github.io/kamaldinov/aurix/media/cover.webp",
+      "url": ""
+    },
+    {
       "title": "FLAT",
       "client": "FLAT",
       "category": "identity",
