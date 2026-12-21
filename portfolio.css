@@ -391,3 +391,5 @@ dialog button { margin-top: 1.2em; text-decoration: underline; }
   transition: text-decoration-color 240ms ease;
 }
 .caption-link[href]:hover #slide-title { text-decoration-color: currentColor; }
+
+@media (orientation: landscape) { .intro, .categories { font-size: 2em; } .categories { width: var(--intro-width); } .formats, .projects { left: calc(var(--second) + 2em); } }
