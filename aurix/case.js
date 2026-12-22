@@ -19,6 +19,7 @@
   const focus = el => el.focus({preventScroll:true});
   const embedded = window.parent !== window && new URLSearchParams(location.search).has('embed');
   let active = -1, movie = null, frame = null, info, folder, index, stop, token=0;
+  let folioFallback = false;
   let autoResume = false, backFocus=null, lastPortrait = portrait.matches;
   let currentPic, pictureIndex=0, book=null;
   let touchStart=null, swipeLock=0, consumed=0;
@@ -131,6 +132,11 @@
     }
     v.addEventListener('error',()=>{
       if(v!==movie || id!==token)return;
+      if(info.kind==='folio' && !folioFallback){
+        folioFallback=true;
+        mount({at:v.currentTime || snapshot?.at || 0, playing:snapshot?.playing ?? !reduced.matches});
+        return;
+      }
       const fallback=()=>{
         if(v!==movie || id!==token)return;
         movie=null;
@@ -163,6 +169,21 @@
       }else v.addEventListener('timeupdate',refresh);
     }
     plane.append(v);
+    if(info.kind==='folio'){
+      const syncFilm=()=>{
+        if(v!==movie || id!==token)return;
+        position(v.currentTime);
+      };
+      for(const event of ['timeupdate','seeked','ended','loadedmetadata'])v.addEventListener(event,syncFilm);
+      if('requestVideoFrameCallback' in v){
+        const follow=()=>{
+          if(v!==movie || id!==token)return;
+          syncFilm();
+          v.requestVideoFrameCallback(follow);
+        };
+        v.requestVideoFrameCallback(follow);
+      }
+    }
     v.src=path(src,'mp4');
     const shouldPlay=snapshot ? snapshot.playing : !reduced.matches;
     if(shouldPlay){
@@ -243,7 +264,7 @@
     $('issue').hidden=true;
     surface.dataset.mode=info.movie?'play':'zoom';
     surface.setAttribute('aria-label',info.movie?'Пауза':'Увеличить изображение');
-    if(info.kind==='folio'){
+    if(info.kind==='folio' && folioFallback){
       const player=window.aurixFolio(plane,()=>{
         if(id===token && movie===player){position(player.currentTime);playback()}
       },()=>reveal(plane,id),()=>{
@@ -649,7 +670,7 @@
       case 'PageUp': case 'ArrowUp': traverse(-1);break;
       case 'Home': change(0,0);break;
       case 'End': change(scenes.length-1,0);break;
-      case 'ArrowRight': if(active===0&&movie)movie.currentTime=Math.min(movie.duration,movie.currentTime+2);else vary(1);break;
+      case 'ArrowRight': if(active===0&&movie)movie.currentTime=Math.min(movie.duration||10,movie.currentTime+2);else vary(1);break;
       case 'ArrowLeft': if(active===0&&movie)movie.currentTime=Math.max(0,movie.currentTime-2);else vary(-1);break;
       case ' ': if(movie)toggle();else traverse(1);break;
       case 'Enter': inspect();break;
