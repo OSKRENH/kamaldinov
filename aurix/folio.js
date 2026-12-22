@@ -71,20 +71,140 @@ window.aurixFolio = function (plane, refresh, ready, fail) {
       pic.src='media/'+src+'.webp';
     });
   }
-  // With WebGL disabled keep the stills, cuts, seeking and keyboard controls.
-  function stills(){
-    const ctx=canvas.getContext('2d');
-    return (n,p)=>{
+  // Software path for devices without WebGL2. Integrate the same tangents
+  // along each edge and texture the resulting ruled surface in strips.
+  function software(){
+    const ctx=canvas.getContext('2d',{alpha:false});
+    const board=document.createElement('canvas');
+    board.width=board.height=900;
+    const c=board.getContext('2d');
+    const det=374*321+69*56,k=900/det;
+    c.setTransform(321*k,-56*k,69*k,374*k,-k*(321*420+69*141),k*(56*420-374*141));
+    c.drawImage(images[0],0,0,1152,648);
+    function ramp(x,y,X,Y,stops){
+      const gr=ctx.createLinearGradient(x,y,X,Y);
+      for(const [at,col] of stops)gr.addColorStop(at,col);
+      return gr;
+    }
+    function polygon(points){
+      ctx.beginPath();ctx.moveTo(...points[0]);
+      for(let j=1;j<points.length;j++)ctx.lineTo(...points[j]);
+      ctx.closePath();
+    }
+    function shadow(blur,x,y,color){
+      ctx.shadowBlur=blur;ctx.shadowOffsetX=x;ctx.shadowOffsetY=y;ctx.shadowColor=color;
+    }
+    return (n,p,twist,flex,corner)=>{
       size();
-      const w=canvas.width,h=canvas.height,s=Math.min(w*.44,h*.63);
-      ctx.fillStyle='#cec9c4';ctx.fillRect(0,0,w,h);
-      const ix=n+Number(p>=.5);
-      if(!ix){
-        const k=Math.min(w,h*1.52);
-        ctx.drawImage(images[0],(w-k)/2,(h-k*9/16)/2,k,k*9/16);
-      }else{
-        ctx.save();ctx.shadowColor='#44383177';ctx.shadowBlur=s*.05;ctx.shadowOffsetY=s*.03;
-        ctx.drawImage(images[ix],w/2-s,(h-s)/2,s*2,s);ctx.restore();
+      const w=canvas.width,h=canvas.height;
+      const s=Math.min(w*(w<h?.454:.422),h*(w>h*1.95?.59:.635));
+      const H=s*.967,Y=-H*.5;
+      const f=(n+p)/4,L=.018+.044*f,R=.079-.044*f;
+      ctx.setTransform(1,0,0,1,w*.5,h*.5);
+      ctx.fillStyle=ramp(-w*.5,-h*.5,w*.5,h*.5,[[0,'#ddd8d1'],[1,'#bdb6af']]);
+      ctx.fillRect(-w,-h,w*2,h*2);
+      function pile(side,index,thick){
+        ctx.save();
+        ctx.scale(side,1);
+        ctx.fillStyle='#827a74';
+        for(const [blur,dx,dy,col] of [[.084,.033,.053,'#2d1f1766'],[.018,.006,.011,'#1c1120ac']]){
+          shadow(s*blur,s*dx,s*dy,col);
+          ctx.fillRect(0,Y-.006*s,s*1.021,H+.015*s);
+        }
+        ctx.shadowColor='transparent';
+        const layers=Math.max(5,Math.round(thick*190));
+        for(let i=0;i<layers;i++){
+          const depth=i/layers;
+          const im=images[1+((index+i)%4)];
+          const dx=s*((1-depth)*.016+.001*(1+Math.sin(i*7.7)));
+          const dy=-depth*thick*s*.254;
+          const sx=side>0?im.width*.94:0;
+          ctx.save();
+          ctx.translate(s+dx,dy);
+          if(side<0)ctx.scale(-1,1);
+          ctx.drawImage(im,sx,0,im.width*.06,im.height,side>0?-s*.12:0,Y-dx*.29,s*.12,H+dx*.6);
+          ctx.restore();
+          ctx.fillStyle=i%2?'#433d4355':'#e5e0d9b8';
+          ctx.fillRect(0,Y+dy-dx*.29,s+dx,H+dx*.6);
+          ctx.fillStyle=['#a8a29e','#ede6de','#887886','#d0c8bf','#e8e2d9'][i%5];
+          ctx.fillRect(0,Y+dy+H+dx*.22,s+dx,Math.max(1,s*.0017));
+        }
+        ctx.restore();
+        face(side,index,thick);
+      }
+      function face(side,index,thick){
+        const pic=images[index],yy=Y-s*thick*.254;
+        const x=side<0?-s:0;
+        ctx.drawImage(pic,side<0?0:pic.width/2,0,pic.width/2,pic.height,x,yy,s,H);
+        ctx.fillStyle=ramp(0,0,side*s,0,[[0,'#100d17a0'],[.009,'#130d1c58'],[.036,'#211d3022'],[.098,'#fff7f30a'],[.36,'#3a271b04'],[1,'#3a271b0a']]);
+        ctx.fillRect(x,yy,s,H);
+      }
+      pile(1,n+1,R);
+      if(n)pile(-1,n,L);
+      if(p===1){if(!n)pile(-1,1,L);else face(-1,n+1,L);return}
+      if(n&&p===0&&!corner){face(1,n,R);return}
+      const angle=Math.PI*p,energy=flex*Math.sin(angle);
+      const m=n?56:1;
+      const length=s*(n?1:1+.019*(1-smooth((p-.55)/.45)));
+      const base=(R*(1-p)+L*p+(n?0:.044*(1-p)))*s;
+      function rail(v){
+        const bias=twist*(v-.5),pts=[];
+        let x=0,z=0;
+        for(let i=0;i<=m;i++){
+          const u=i/m;
+          if(i){
+            const r=(i-.5)/m;
+            const a=angle+energy*(1-2*r+2*bias*r)+corner*.46*(1-v)*r*r;
+            x+=Math.cos(a)*length/m;
+            z+=Math.sin(a)*length/m;
+          }
+          const high=Math.max(0,z);
+          const y=(v-.5)*H+bias*energy*u*u*.055*s;
+          pts.push([x,y-.254*(base+high),high]);
+        }
+        return pts;
+      }
+      const top=rail(0),bottom=rail(1);
+      const projected=a=>[a[0]+a[2]*.32,a[1]+a[2]*.43];
+      ctx.save();
+      const lift=Math.sin(angle);
+      const outer=[top[0],top[m],bottom[m],bottom[0]].map(projected);
+      // Cast only the penumbra onto the desk, keeping the opaque
+      // silhouette outside the viewport.
+      ctx.translate(-w*2,0);
+      shadow(s*(.016+lift*.23),w*2+s*.004,s*.009,'rgba(28,16,30,'+(.4-.17*lift)+')');
+      polygon(outer);ctx.fillStyle='#1f1821';ctx.fill();
+      ctx.restore();
+      const strips=[];
+      for(let i=0;i<m;i++){
+        const a=top[i],b=top[i+1],d=bottom[i],e=bottom[i+1];
+        const dx=(b[0]+e[0]-a[0]-d[0])*.5;
+        if(Math.abs(dx)<.001)continue;
+        strips.push({a,b,d,e,i,dx,depth:a[2]+b[2]+d[2]+e[2]});
+      }
+      strips.sort((a,b)=>a.depth-b.depth);
+      for(const {a,b,d,e,i,dx} of strips){
+        const front=dx>0;
+        const pic=front?(n?images[n]:board):images[n+1];
+        const span=front&&!n?pic.width:pic.width/2;
+        const du=span/m;
+        const sx=front?pic.width-span+du*i:span-du*(i+1);
+        const tx=(d[0]-a[0]+e[0]-b[0])*.5;
+        const ty=(d[1]-a[1]+e[1]-b[1])*.5;
+        const dy=(b[1]+e[1]-a[1]-d[1])*.5;
+        const cx=(a[0]+b[0]+d[0]+e[0])*.25;
+        const cy=(a[1]+b[1]+d[1]+e[1])*.25;
+        const dir=front?1:-1;
+        const overlap=.85/Math.max(1,Math.abs(dx));
+        ctx.save();
+        ctx.setTransform(Math.abs(dx)*(1+overlap),dy*dir*(1+overlap),tx,ty,w/2+cx,h/2+cy);
+        ctx.drawImage(pic,sx,0,du,pic.height,-.5,-.5,1,1);
+        const slope=(b[2]+e[2]-a[2]-d[2])*.5;
+        const light=(Math.abs(dx)+.57*dir*slope)/Math.max(.001,Math.hypot(dx,slope));
+        const shade=clamp(.42*(1-light)+.30*Math.exp(-i*27/m)*(n||!front?1:0));
+        ctx.fillStyle='rgba(18,10,26,'+shade+')';
+        ctx.fillRect(-.5,-.5,1,1);
+        ctx.restore();
       }
     };
   }
@@ -99,7 +219,7 @@ window.aurixFolio = function (plane, refresh, ready, fail) {
   function setup(){
     if(disposed)return;
     try{
-      paint=gl?renderer():stills();draw(true);ready();resume();
+      paint=gl?renderer():software();draw(true);ready();resume();
     }catch(error){console.warn(error);fail()}
   }
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();paint=null;cancelAnimationFrame(raf)});
