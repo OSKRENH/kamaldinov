@@ -19,7 +19,7 @@
   const focus = el => el.focus({preventScroll:true});
   const embedded = window.parent !== window && new URLSearchParams(location.search).has('embed');
   let active = -1, movie = null, frame = null, info, folder, index, stop, token=0;
-  let folioFallback = false;
+  let useFilm = new URLSearchParams(location.search).get('cut')==='air' || typeof window.aurixFolio!=='function';
   let autoResume = false, backFocus=null, lastPortrait = portrait.matches;
   let currentPic, pictureIndex=0, book=null;
   let touchStart=null, swipeLock=0, consumed=0;
@@ -44,7 +44,7 @@
   }
   function position(t){
     edge(t);
-    const max = movie?.duration || 10;
+    const max = movie?.duration || (useFilm?10:12);
     $('clock').textContent=time(t);
     $('seek').value=String(t);
     $('seek').style.setProperty('--past',Math.min(100,t/max*100)+'%');
@@ -132,11 +132,6 @@
     }
     v.addEventListener('error',()=>{
       if(v!==movie || id!==token)return;
-      if(info.kind==='folio' && !folioFallback){
-        folioFallback=true;
-        mount({at:v.currentTime || snapshot?.at || 0, playing:snapshot?.playing ?? !reduced.matches});
-        return;
-      }
       const fallback=()=>{
         if(v!==movie || id!==token)return;
         movie=null;
@@ -264,11 +259,17 @@
     $('issue').hidden=true;
     surface.dataset.mode=info.movie?'play':'zoom';
     surface.setAttribute('aria-label',info.movie?'Пауза':'Увеличить изображение');
-    if(info.kind==='folio' && folioFallback){
+    if(info.kind==='folio'){
+      $('seek').max=useFilm?'10':'12';
+      $('film-controls').querySelector('.total').textContent=useFilm?' / 0:10':' / 0:12';
+    }
+    if(info.kind==='folio' && !useFilm){
       const player=window.aurixFolio(plane,()=>{
         if(id===token && movie===player){position(player.currentTime);playback()}
       },()=>reveal(plane,id),()=>{
-        if(id===token){movie?.dispose?.();bad(id)}
+        if(id!==token)return;
+        useFilm=true;
+        mount({at:0,playing:!player.paused});
       });
       movie=player;
       if(snapshot?.at)player.currentTime=snapshot.at;
@@ -690,7 +691,7 @@
           const selected=[...$('chapters').children].indexOf(document.activeElement);
           selectSample(selected>=0?selected:active);
         }
-        if(info.vertical){
+        if(info.vertical && (info.kind!=='folio'||useFilm)){
           const snapshot={at:movie?.currentTime,playing:autoResume||!movie?.paused};
           mount(snapshot);
         }

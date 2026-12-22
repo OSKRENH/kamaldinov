@@ -7,14 +7,13 @@
   <title>AURIX — Иван Камальдинов</title>
   <meta name="description" content="Визуальная коммуникация AURIX. Тиснение, печатные издания, фирменные предметы и наружная реклама. Портфолио Ивана Камальдинова.">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="media/motion/ldm-air.webp" as="image" media="(aspect-ratio > 1/1)">
-  <link rel="preload" href="media/motion/ldm-air-v.webp" as="image" media="(max-aspect-ratio:1/1)">
+  <link rel="preload" href="media/studio/ldm.webp" as="image">
   <link rel="stylesheet" href="case.css">
   <script defer src="scenes.js?v=air1"></script>
-  <script defer src="folio.js?v=2"></script>
-  <script defer src="case.js?v=air1"></script>
+  <script defer src="folio.js?v=paper3"></script>
+  <script defer src="case.js?v=paper3"></script>
   <style>
-    .plane.folio { background:#f6f5f2 }
+    .plane.folio { background:#faf9f7 }
     .plane.folio > :is(video,img) {
       width:min(100vw,177.778dvh);height:min(100dvh,77vw);object-fit:cover;
       mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
@@ -26,7 +25,9 @@
       }
     }
     .plane.folio canvas { position:absolute;inset:0;width:100%;height:100% }
-    [data-stage="folio"] #case { background:#f6f5f2;--front:#221a28 }
+    [data-stage="folio"] #case { background:#faf9f7;--front:#221a28 }
+    [data-stage="folio"] .masthead { font-size:clamp(20px,min(2.2vw,4dvh),38px) }
+    [data-stage="folio"] .plane.folio { transition-duration:220ms }
   </style>
 </head>
 <body>
@@ -55,8 +56,8 @@
     <footer id="film-controls" class="foot">
       <div class="transport">
         <button id="run" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
-        <span class="time" aria-hidden="true"><span id="clock">0:00</span><span class="total"> / 0:10</span></span>
-        <input id="seek" type="range" min="0" max="10" step="0.04" value="0" aria-label="Позиция в анимации буклета" aria-valuetext="0 секунд">
+        <span class="time" aria-hidden="true"><span id="clock">0:00</span><span class="total"> / 0:12</span></span>
+        <input id="seek" type="range" min="0" max="12" step="0.04" value="0" aria-label="Позиция в анимации буклета" aria-valuetext="0 секунд">
         <button id="full" class="icon" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
       </div>
       <button id="explore" class="express">К деталям <svg class="down"><use href="#arrow"/></svg></button>
