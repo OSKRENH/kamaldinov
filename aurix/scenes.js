@@ -17,8 +17,8 @@ window.AURIX = (() => {
   });
   const ad = (key, w, h) => view(w+' × '+h,'city/web-'+key,'ЛДМ. Вид на Малую Невку', {kind:'ad',format:'gif',w,h});
   return [
-    {id:'film',title:'Шоурил',pictures:[
-      view('AURIX','reel','От тиснения на обложке до экрана на фасаде', {kind:'reel',vertical:'reel-v',tone:'ink',movie:true,loop:true})
+    {id:'film',title:'Буклет ЛДМ',pictures:[
+      view('AURIX','books/ldm-04','Сити-виллы ЛДМ. Буклет, 300 × 300 мм', {kind:'folio',tone:'paper',movie:true})
     ]},
     {id:'journal',title:'Ежедневники',pictures:[
       image('Серия','desk','Буква A выходит за край обложки'),

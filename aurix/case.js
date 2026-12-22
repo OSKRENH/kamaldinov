@@ -19,7 +19,7 @@
   const focus = el => el.focus({preventScroll:true});
   const embedded = window.parent !== window && new URLSearchParams(location.search).has('embed');
   let active = -1, movie = null, frame = null, info, folder, index, stop, token=0;
-  let unmuted = false, autoResume = false, backFocus=null, lastPortrait = portrait.matches;
+  let autoResume = false, backFocus=null, lastPortrait = portrait.matches;
   let currentPic, pictureIndex=0, book=null;
   let touchStart=null, swipeLock=0, consumed=0;
   let wheelSince=0, wheelX=0, wheelY=0, wheelLock=0;
@@ -36,23 +36,14 @@
     const s=Math.floor(t||0);
     return Math.floor(s/60)+':'+pad(s%60);
   }
-  // Exact frames from the edit. The chrome stays readable without burning
-  // a permanently dark overlay over the light paper and studio surfaces.
-  function ink(t){
-    const f=Math.floor(t*25+.001);
-    const color = f<115 ? 'ink' : f<217 ? 'paper' : f<324 ? 'ink' : f<426 ? 'leather'
-      : f<695 ? 'paper' : f<1038 ? 'street' : 'ink';
-    if(root.dataset.tone!==color)root.dataset.tone=color;
-  }
   function edge(t){
     // A second reflection reaches the top-right corner of the cover.
-    const clear=(active===0||info.file==='motion/foil') && t>=(active===0 ? 2.04 : 1.92) && t<4.6;
+    const clear=info.file==='motion/foil' && t>=1.92 && t<4.6;
     if(root.hasAttribute('data-silver')!==clear)root.toggleAttribute('data-silver',clear);
   }
   function position(t){
     edge(t);
-    ink(t);
-    const max = movie?.duration || 46;
+    const max = movie?.duration || 10;
     $('clock').textContent=time(t);
     $('seek').value=String(t);
     $('seek').style.setProperty('--past',Math.min(100,t/max*100)+'%');
@@ -64,7 +55,6 @@
     const title=running?'Пауза':movie.ended?'Смотреть снова':'Воспроизвести';
     icon(active===0?'run':'item-play',running?'pause':'play',title);
     surface.setAttribute('aria-label',title);
-    if(active===0)icon('speaker',movie.muted?'mute':'sound',movie.muted?'Включить звук':'Выключить звук');
   }
   function playNow(v){
     if(!v || v!==movie || blocked())return;
@@ -73,7 +63,7 @@
       if(movie!==v)return;
       // Browsers may block audible autoplay after orientation or history changes.
       if(!v.muted && !v.error){
-        unmuted=false; v.muted=true;
+        v.muted=true;
         v.play()?.catch(playback);
       }
       playback();
@@ -120,9 +110,8 @@
   function setMovie(plane,src,id,snapshot){
     const v=document.createElement('video');
     movie=v;
-    const hero=active===0;
     v.preload='auto';
-    v.defaultMuted=true;v.muted=!hero||!unmuted;
+    v.defaultMuted=true;v.muted=true;
     v.playsInline=true;v.loop=!!info.loop;
     v.disablePictureInPicture=true;
     v.setAttribute('aria-label',stop.title+'. '+info.note);
@@ -134,8 +123,7 @@
     poster.src=path(src);
     const refresh=()=>{
       if(movie!==v)return;
-      if(hero)position(v.currentTime);
-      else if(info.file==='motion/foil')edge(v.currentTime);
+      if(info.file==='motion/foil')edge(v.currentTime);
       playback();
     };
     for(const ev of ['pause','play','ended','volumechange','seeked']){
@@ -160,17 +148,15 @@
     });
     v.addEventListener('loadedmetadata',()=>{
       if(movie!==v)return;
-      if(hero)$('seek').max=String(v.duration||46);
       if(snapshot?.at)v.currentTime=clamp(snapshot.at,0,Math.max(0,v.duration-.04));
       refresh();
     });
     v.addEventListener('loadeddata',()=>reveal(plane,id));
-    if(hero || info.file==='motion/foil'){
+    if(info.file==='motion/foil'){
       if('requestVideoFrameCallback' in v){
         const update=(now,meta)=>{
           if(movie!==v)return;
-          if(hero)position(meta.mediaTime);
-          else edge(meta.mediaTime);
+          edge(meta.mediaTime);
           v.requestVideoFrameCallback(update);
         };
         v.requestVideoFrameCallback(update);
@@ -243,7 +229,7 @@
   }
   function mount(snapshot){
     const id=++token;
-    movie?.pause();movie=null;currentPic=null;autoResume=false;
+    movie?.pause();movie?.dispose?.();movie=null;currentPic=null;autoResume=false;
     folder=portrait.matches && info.vertical ? info.vertical : info.file;
     root.dataset.stage=info.kind;
     root.dataset.tone=info.tone||'paper';
@@ -257,7 +243,20 @@
     $('issue').hidden=true;
     surface.dataset.mode=info.movie?'play':'zoom';
     surface.setAttribute('aria-label',info.movie?'Пауза':'Увеличить изображение');
-    if(info.movie)setMovie(plane,folder,id,snapshot);
+    if(info.kind==='folio'){
+      const player=window.aurixFolio(plane,()=>{
+        if(id===token && movie===player){position(player.currentTime);playback()}
+      },()=>reveal(plane,id),()=>{
+        if(id===token){movie?.dispose?.();bad(id)}
+      });
+      movie=player;
+      if(snapshot?.at)player.currentTime=snapshot.at;
+      if(snapshot?snapshot.playing:!reduced.matches){
+        if(blocked())autoResume=true;
+        else playNow(player);
+      }
+      playback();
+    }else if(info.movie)setMovie(plane,folder,id,snapshot);
     else {
       const im=new Image();
       im.alt=stop.title+'. '+info.label+'. '+info.note;
@@ -376,11 +375,6 @@
   $('enlarge').onclick=()=>openViewer(false);
   $('reload').onclick=()=>change(active,index,{force:true});
   $('read').onclick=()=>openViewer(true);
-  $('speaker').onclick=()=>{
-    if(!movie)return;
-    unmuted=movie.muted;movie.muted=!unmuted;playback();
-    if(unmuted && movie.paused)playNow(movie);
-  };
   $('seek').oninput=e=>{
     if(movie){
       const time=Number(e.target.value);
@@ -655,8 +649,8 @@
       case 'PageUp': case 'ArrowUp': traverse(-1);break;
       case 'Home': change(0,0);break;
       case 'End': change(scenes.length-1,0);break;
-      case 'ArrowRight': if(active===0&&movie)movie.currentTime=Math.min(45.96,movie.currentTime+5);else vary(1);break;
-      case 'ArrowLeft': if(active===0&&movie)movie.currentTime=Math.max(0,movie.currentTime-5);else vary(-1);break;
+      case 'ArrowRight': if(active===0&&movie)movie.currentTime=Math.min(movie.duration,movie.currentTime+2);else vary(1);break;
+      case 'ArrowLeft': if(active===0&&movie)movie.currentTime=Math.max(0,movie.currentTime-2);else vary(-1);break;
       case ' ': if(movie)toggle();else traverse(1);break;
       case 'Enter': inspect();break;
       case 'Escape': if(document.fullscreenElement)return; if(active)change(0,0);else $('back').click();break;
