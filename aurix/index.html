@@ -1,114 +1,70 @@
 <!doctype html>
-<html lang="ru" data-tone="paper" data-stage="folio">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f0048">
+  <meta name="theme-color" content="#fff">
   <title>AURIX — Иван Камальдинов</title>
-  <meta name="description" content="Визуальная коммуникация AURIX. Тиснение, печатные издания, фирменные предметы и наружная реклама. Портфолио Ивана Камальдинова.">
+  <meta name="description" content="Графический дизайн для AURIX. Буклеты ЛДМ, Мариинка Deluxe и Омега, предметы, наружная и цифровая реклама. Портфолио Ивана Камальдинова.">
   <link rel="icon" href="media/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="media/studio/ldm.webp" as="image">
-  <link rel="stylesheet" href="case.css">
+  <link rel="preload" href="media/LTSuperior-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="media/studio/desk.webp" as="image">
+  <link rel="stylesheet" href="edition.css?v=1">
   <script defer src="scenes.js?v=air1"></script>
-  <script defer src="folio.js?v=paper3"></script>
-  <script defer src="case.js?v=paper3"></script>
-  <style>
-    .plane.folio { background:#faf9f7 }
-    .plane.folio > :is(video,img) {
-      width:min(100vw,177.778dvh);height:min(100dvh,77vw);object-fit:cover;
-      mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);
-    }
-    @media (max-aspect-ratio:1/1) {
-      .plane.folio > :is(video,img) {
-        width:100%;height:min(100dvh,160vw);
-        mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);
-      }
-    }
-    .plane.folio canvas { position:absolute;inset:0;width:100%;height:100% }
-    [data-stage="folio"] #case { background:#faf9f7;--front:#221a28 }
-    [data-stage="folio"] .masthead { font-size:clamp(20px,min(2.2vw,4dvh),38px) }
-    [data-stage="folio"] .plane.folio { transition-duration:220ms }
-  </style>
+  <script defer src="edition.js?v=1"></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M7.5 3.8v16.4m9-16.4v16.4" stroke-width="3.3"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.4v17.2L20 12z" fill="currentColor" stroke="none"/></symbol>
-    <symbol id="mute" viewBox="0 0 24 24"><path d="M2 8v8h4l6 5V3L6 8zM16 9l6 6m-6 0 6-6"/></symbol>
-    <symbol id="sound" viewBox="0 0 24 24"><path d="M2 8v8h4l6 5V3L6 8zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
-    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
-    <symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 10V4h6m6 0h6v6M3 14v6h6m6 0h6v-6"/></symbol>
-    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v6H3m18 0h-6V4M3 14h6v6m6 0v-6h6"/></symbol>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arr" viewBox="0 0 32 24"><path d="M1 12h28M19 2l10 10-10 10"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M2 2l20 20M2 22L22 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M1 12H23M12 1V23"/></symbol>
+    <symbol id="tiles" viewBox="0 0 20 20"><path stroke="none" fill="currentColor" d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 4v16M16 4v16"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 3l15 9L6 21z"/></symbol>
   </svg>
-
-  <main id="case" aria-label="Кейс AURIX">
-    <div id="stage"></div>
-    <button id="surface" type="button" aria-label="Пауза" tabindex="-1"></button>
-    <div class="shade" aria-hidden="true"></div>
-    <header class="masthead">
-      <h1>AURIX</h1>
-      <a id="back" class="under" href="https://oskrenh.github.io/kamaldinov/#/identity">Назад</a>
-    </header>
-    <p id="issue" class="issue" role="alert" hidden>Не удалось загрузить файл. <button id="reload" class="under">Повторить</button></p>
-
-    <footer id="film-controls" class="foot">
-      <div class="transport">
-        <button id="run" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
-        <span class="time" aria-hidden="true"><span id="clock">0:00</span><span class="total"> / 0:12</span></span>
-        <input id="seek" type="range" min="0" max="12" step="0.04" value="0" aria-label="Позиция в анимации буклета" aria-valuetext="0 секунд">
-        <button id="full" class="icon" aria-label="Во весь экран"><svg><use href="#expand"/></svg></button>
-      </div>
-      <button id="explore" class="express">К деталям <svg class="down"><use href="#arrow"/></svg></button>
-    </footer>
-
-    <footer id="details" class="foot" hidden>
-      <div class="subject">
-        <h2 id="subject"></h2>
-        <p id="detail-note"></p>
-      </div>
-      <div class="options">
-        <button id="item-play" class="icon" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
-        <button id="enlarge" class="icon" aria-label="Увеличить"><svg><use href="#plus"/></svg></button>
-        <nav id="variants" aria-label="Варианты"></nav>
-        <div id="stepper">
-          <button id="left" class="icon" aria-label="Предыдущий вариант"><svg class="left"><use href="#arrow"/></svg></button>
-          <span id="selected"></span>
-          <button id="right" class="icon" aria-label="Следующий вариант"><svg><use href="#arrow"/></svg></button>
-        </div>
-        <button id="read" class="under" hidden>Листать</button>
-        <button id="replay" class="under" hidden>Смотреть буклет</button>
-      </div>
-      <nav class="navigation" aria-label="Навигация по кейсу">
-        <button id="contents">Содержание</button>
-        <button class="icon" id="prev" aria-label="Предыдущая сцена"><svg class="up"><use href="#arrow"/></svg></button>
-        <button class="icon" id="next" aria-label="Следующая сцена"><svg class="down"><use href="#arrow"/></svg></button>
-      </nav>
-    </footer>
-    <div class="sr" id="announcement" role="status" aria-atomic="true"></div>
-  </main>
-
-  <dialog id="index" aria-labelledby="index-name">
-    <header class="masthead"><h2 id="index-name">Содержание</h2><button class="under dismiss">Закрыть</button></header>
-    <nav id="chapters" aria-label="Сцены AURIX"></nav>
-    <div id="sample" aria-hidden="true"></div>
-  </dialog>
-  <dialog id="viewer" aria-labelledby="view-title">
-    <header class="viewer-head"><h2 id="view-title"></h2><button class="under dismiss">Закрыть</button></header>
-    <div id="focus-zone" tabindex="0" aria-label="Увеличение и просмотр деталей">
-      <figure id="paper"></figure>
+  <header>
+    <h1><a id="home" href="#film" aria-label="AURIX, к началу">AURIX</a></h1>
+    <nav>
+      <button id="info" aria-haspopup="dialog">О проекте<svg><use href="#plus"/></svg></button>
+      <button id="all" aria-haspopup="dialog"><svg><use href="#tiles"/></svg>Обзор</button>
+    </nav>
+    <a class="close" id="back" aria-label="Назад в портфолио" title="Назад в портфолио" href="../#/identity"><svg><use href="#cross"/></svg></a>
+  </header>
+  <main id="deck" tabindex="0" aria-label="Серии работ AURIX"></main>
+  <footer>
+    <div class="caption"><div class="count" id="number"></div><h2 id="title" aria-live="polite"></h2></div>
+    <button id="read">Листать буклет <span>↗</span></button>
+    <div class="controls">
+      <button class="toggle" id="toggle" aria-label="Пауза"><svg><use href="#pause"/></svg></button>
+      <button class="prev" id="prev" aria-label="Предыдущая серия"><svg><use href="#arr"/></svg></button>
+      <button class="next" id="next" aria-label="Следующая серия"><svg><use href="#arr"/></svg></button>
     </div>
-    <footer class="viewer-foot">
-      <div id="locator" aria-live="polite"></div>
-      <div class="page-keys">
-        <button class="icon" id="earlier" aria-label="Предыдущий разворот"><svg class="left"><use href="#arrow"/></svg></button>
-        <span id="folio"></span>
-        <button class="icon" id="later" aria-label="Следующий разворот"><svg><use href="#arrow"/></svg></button>
-      </div>
-      <button id="zoom" class="zoom"><span>Увеличить</span> <svg><use href="#plus"/></svg></button>
-    </footer>
+  </footer>
+  <dialog id="overview" aria-labelledby="indexTitle">
+    <div class="line"><h2 id="indexTitle">AURIX</h2><nav id="filters"></nav><button class="close" aria-label="Закрыть обзор"><svg><use href="#cross"/></svg></button></div>
+    <div id="grid"></div>
   </dialog>
-  <noscript><p>Для интерактивного просмотра нужен JavaScript. <a class="under" href="media/books/ldm-04.webp">Открыть разворот</a></p></noscript>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <div class="line"><h2 id="aboutTitle">О проекте</h2><button class="close" aria-label="Закрыть описание"><svg><use href="#cross"/></svg></button></div>
+    <div class="essay">
+      <div><h3>AURIX</h3><span>Графический дизайн<br>Иван Камальдинов</span></div>
+      <p>На обложке ежедневника буква А выходит за край. На дне стакана тот же знак едва виден. А на кальке он повторяется десятки раз и образует узор.</p>
+      <p>У каждого из трёх петербургских домов свой логотип. Буклеты ЛДМ, «Мариинки» и «Омеги» объединяют тканевый переплёт, белая фольга и полупрозрачная калька. В наружной рекламе графика уступает место архитектуре.</p>
+    </div>
+    <div id="contents"></div>
+  </dialog>
+  <dialog id="viewer" aria-label="Просмотр работы">
+    <div class="line"><h2 id="subject"></h2><button class="close" aria-label="Закрыть просмотр"><svg><use href="#cross"/></svg></button></div>
+    <div id="stage"></div>
+    <div class="bar">
+      <div class="caption"><div class="count" id="position"></div><div id="detail"></div></div>
+      <div class="controls">
+        <button id="zoom" aria-label="Увеличить"><svg><use href="#plus"/></svg></button>
+        <button id="earlier" class="prev" aria-label="Предыдущая работа"><svg><use href="#arr"/></svg></button>
+        <button id="later" class="next" aria-label="Следующая работа"><svg><use href="#arr"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <noscript><a href="media/books/ldm-04.webp">Открыть разворот ЛДМ</a></noscript>
 </body>
 </html>
