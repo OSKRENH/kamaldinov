@@ -34,18 +34,18 @@ function layer(i){
   if(frames.has(i))return frames.get(i);
   const {id,cover,tint}=scenes[i];
   const movie=id==='aurix'||id==='etalon';
-  const src=id==='etalon'?(portrait.matches?'city/ad11':'city/ad67'):movie?'aurix/media/motion/foil'+(portrait.matches?'-v':''):'';
+  const src=id==='etalon'?(portrait.matches?'city/ad11':'city/ad67'):movie?'aurix/media/motion/aurix-focus'+(portrait.matches?'-v':''):'';
   const el=document.createElement('div');
   el.className='frame '+id+(id==='aurix'?' hero':movie?'':' artwork')+(i%2?' reverse':'');
   el.style.zIndex=i;
-  el.style.backgroundColor=tint;
+  if(id!=='aurix')el.style.backgroundColor=tint;
   const img=new Image();
   img.alt='';
   img.src=movie?src+(id==='etalon'?'.jpg':'.webp'):cover;
-  if(!movie || id==='aurix'){
+  if(!movie){
     const wash=img.cloneNode();
     wash.className='wash';
-    if(!movie)img.className='piece';
+    img.className='piece';
     el.append(wash);
   }
   el.append(img);
@@ -89,7 +89,7 @@ function caption(i){
     setTimeout(()=>old.remove(),370);
   }
   const label=document.createElement('div');
-  label.className='label';
+  label.className=scenes[i].id==='aurix'?'label aurix':'label';
   const meta=document.createElement('div');
   meta.className='meta';
   const labelName=client===title?detail:client;
