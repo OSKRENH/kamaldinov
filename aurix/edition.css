@@ -193,3 +193,20 @@ dialog .line{height:calc(var(--head) + var(--t));position:sticky;top:0;backgroun
  .tile .facade{object-position:32% center}
 }
 @media (max-width:380px){footer .count{display:none}#viewer .caption{gap:.4em}}
+
+/* Match the project index while keeping artwork at its original colour. */
+:root{--ink:#fff;--gap:3px;--x:10px;--head:55px;--foot:55px;background:#000;font-size:14px;letter-spacing:-.01em}
+dialog,dialog::backdrop,dialog .line{background:#000}
+header,h1,.line,footer{font-weight:400}
+h1,.line h2{font-size:24px}
+.tile .captionHover{color:#000}
+.entry .no{color:#bbb}
+#contents button{border-color:#555}
+#stage{background:#18171a}
+#stage .failed{background:#111}
+@media(max-width:740px){:root{font-size:12px}h1,.line h2{font-size:19px}}
+@media(prefers-reduced-motion:no-preference){
+ body{animation:enterCase .55s ease both}
+ @keyframes enterCase{from{opacity:0}to{opacity:1}}
+}
+.essay p{line-height:1.35}

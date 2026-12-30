@@ -166,6 +166,7 @@ function update(){
  if(i===current)return;
  current=i;
  const r=rows[i];
+ if(!embedded) document.getElementById("back").href="../index.html#"+r.id;
  $('title').textContent=r.title;
  $('number').textContent=pad(i+1)+' / '+pad(rows.length);
  const pages=scene[r.id]?.pages;
@@ -343,5 +344,6 @@ portrait.addEventListener('change',()=>{
 });
 const start=sheetIndex();
 build();goto(start,true);
+if(new URLSearchParams(location.search).has('about'))modal(about);
 
 })();
