@@ -61,7 +61,7 @@ function layer(i){
   }
   const img=new Image();
   img.alt='';
-  img.src=movie?src+'.webp':cover;
+  img.src=movie?src+'.webp'+(portrait.matches?'?v=11':''):cover;
   if(!movie){
     const wash=img.cloneNode();
     wash.className='wash';
@@ -87,7 +87,7 @@ function playback(entry,active){
     const v=document.createElement('video');
     v.muted=true;v.playsInline=true;v.loop=true;
     v.poster=entry.poster;
-    v.src=entry.src+'.mp4?v=10';
+    v.src=entry.src+'.mp4?v='+(entry.src.endsWith('-v')?'11':'10');
     v.onerror=()=>v.hidden=true;
     entry.el.append(v);
     entry.video=v;
