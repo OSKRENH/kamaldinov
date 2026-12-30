@@ -2,123 +2,6 @@
   "intro": "Коммуникационный дизайнер с опытом работы более 15 лет. Разрабатываю рекламу, айдентику, цифровые и печатные продукты.\nВизуальный стиль, иерархия и системы, которые работают на любых носителях — от книжного разворота до рекламного щита.",
   "projects": [
     {
-      "title": "Эталон",
-      "client": "Эталон",
-      "category": "advertising",
-      "subcategory": "Оффлайн",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/city/cover.webp",
-      "url": ""
-    },
-    {
-      "title": "Spentys Playbook",
-      "client": "Spentys",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/spentys-playbook.webp",
-      "url": "https://drive.google.com/file/d/1Lml-0-kVP15ku-ww9ygYfxnrj1sX4QAS/view?usp=drivesdk"
-    },
-    {
-      "title": "The 5 Secrets of Financial Health and Wellness",
-      "client": "Center for Financial Social Work",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/financial-health-and-wellness.webp",
-      "url": "https://drive.google.com/file/d/1VB0F9nyBZWD0mz9dremzB0pHInpvPHys/view?usp=drivesdk"
-    },
-    {
-      "title": "Portland",
-      "client": "Sailing Virgins",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/portland.webp",
-      "url": "https://drive.google.com/file/d/1y024tzX9ap9Vl4LgUKe8IqQIlDhFvEHa/view?usp=drivesdk"
-    },
-    {
-      "title": "Jabali ISR Technical Specifications",
-      "client": "helvetis",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/jabali-isr.webp",
-      "url": "https://drive.google.com/file/d/1TOn9wi6QXLobtPnlIKMcjAXfxh4o8kUr/view?usp=drivesdk"
-    },
-    {
-      "title": "Seervision Manual",
-      "client": "Seervision",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/seervision-manual.webp",
-      "url": "https://drive.google.com/file/d/13t1s3-_j4U9w-rwEbfnGD766z6p6dp7u/view?usp=drivesdk"
-    },
-    {
-      "title": "3 Crucial Tips for Recruiting in the Insurance Industry",
-      "client": "ideal.",
-      "category": "editions",
-      "subcategory": "Цифровые",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/recruiting-in-insurance.webp",
-      "url": "https://drive.google.com/file/d/1RjXMpG40rF9wYBNZKA8gpKipxpcW68pt/view?usp=drivesdk"
-    },
-    {
-      "title": "State of Account-Based Sales Development Report",
-      "client": "Sales for Life × Engagio",
-      "category": "presentations",
-      "subcategory": "",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/account-based-sales-development.webp",
-      "url": "https://drive.google.com/file/d/116wy5I2ZPpeyeyUVNpvD_RzZXCnrfKmm/view?usp=drivesdk"
-    },
-    {
-      "title": "SU Ecosystem",
-      "client": "Singularity University",
-      "category": "advertising",
-      "subcategory": "Digital",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/su-ecosystem.webp",
-      "url": "https://drive.google.com/file/d/1D4AtpoN09ZHwR8QroSvdtfmD1j2ysJRi/view?usp=drivesdk"
-    },
-    {
-      "title": "Artificial Intelligence, Big Data, Machine Learning, and Deep Learning",
-      "client": "Singularity University",
-      "category": "presentations",
-      "subcategory": "",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/ai-and-big-data-clean.webp",
-      "url": "https://drive.google.com/file/d/1f_oxMyOeWpleezE4sVxg6zbdo3qT54di/view?usp=drivesdk"
-    },
-    {
-      "title": "SU Membership",
-      "client": "Singularity University",
-      "category": "advertising",
-      "subcategory": "Digital",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/su-membership.webp",
-      "url": "https://drive.google.com/file/d/1qTCbjJls5sG7clFPEyK6KtFEoJj0nJ5T/view?usp=drivesdk"
-    },
-    {
-      "title": "CCSA Report",
-      "client": "CCSA",
-      "category": "editions",
-      "subcategory": "Печатные",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/ccsa-report.webp",
-      "url": "https://drive.google.com/file/d/1iN9Dk0qAxZcM7qzKtP6xBoMoBNgjyD1R/view?usp=drivesdk"
-    },
-    {
-      "title": "Music Theory for Electronic Musicians Book",
-      "client": "J. Anthony Allen",
-      "category": "editions",
-      "subcategory": "Печатные",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/music-theory.webp",
-      "url": "https://drive.google.com/file/d/1qHHU7WqpdFpI6CMGqPctaiGXM8RO0qOd/view?usp=drivesdk"
-    },
-    {
       "title": "AURIX",
       "client": "AURIX",
       "category": "identity",
@@ -128,40 +11,13 @@
       "url": ""
     },
     {
-      "title": "FLAT",
-      "client": "FLAT",
-      "category": "identity",
-      "subcategory": "Брендбуки",
+      "title": "The 5 Secrets of Financial Health and Wellness",
+      "client": "Center for Financial Social Work",
+      "category": "editions",
+      "subcategory": "Цифровые",
       "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/brandbooks/flat/01.webp",
-      "url": ""
-    },
-    {
-      "title": "A5",
-      "client": "A5",
-      "category": "identity",
-      "subcategory": "Брендбуки",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/brandbooks/a5/01.webp",
-      "url": ""
-    },
-    {
-      "title": "ITM Brand",
-      "client": "Иннотехмаш",
-      "category": "identity",
-      "subcategory": "Брендбуки",
-      "description": "",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/brandbooks/itm/01.webp",
-      "url": ""
-    },
-    {
-      "title": "Пополам",
-      "client": "Пополам",
-      "category": "pets",
-      "subcategory": "",
-      "description": "Сервис совместного выбора. Полная главная страница, снятая при ширине 1600 px и оформленная как высокое окно Safari.",
-      "cover": "https://oskrenh.github.io/kamaldinov/images/pets/popolam-safari-browser.webp?v=fullpage-1",
-      "url": "https://popolam.online/"
+      "cover": "https://oskrenh.github.io/kamaldinov/images/drive/financial-health-and-wellness.webp",
+      "url": "https://drive.google.com/file/d/1VB0F9nyBZWD0mz9dremzB0pHInpvPHys/view?usp=drivesdk"
     }
   ]
 }

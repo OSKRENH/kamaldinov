@@ -1,4 +1,4 @@
-import {catalog} from './catalog.js?v=5';
+import {catalog} from './catalog.js?v=6';
 const scenes=await catalog().catch(()=>{
   document.querySelector('main').innerHTML='<a href="projects.html">Открыть каталог проектов</a>';
   throw Error('Не удалось загрузить каталог');
@@ -11,10 +11,11 @@ const pad = n => String(n).padStart(2,'0');
 const frames = new Map();
 
 const groups=new Map();
+const expandGroups=()=>scenes.length<=2||innerWidth>=810;
 const links=scenes.map(({id,title,section},i)=>{
   if(!groups.has(section)){
     const group=document.createElement('details');
-    group.addEventListener('toggle',()=>{if(group.open&&innerWidth<810)for(const other of groups.values())if(other!==group)other.open=false});
+    group.addEventListener('toggle',()=>{if(group.open&&!expandGroups())for(const other of groups.values())if(other!==group)other.open=false});
     const summary=document.createElement('summary');
     summary.textContent=section;
     group.append(summary);
@@ -33,10 +34,10 @@ let current=-1, position=0, raf=0, paused=reduced.matches, menu=false;
 function layer(i){
   if(frames.has(i))return frames.get(i);
   const {id,cover,tint}=scenes[i];
-  const movie=id==='aurix'||id==='etalon';
-  const src=id==='etalon'?(portrait.matches?'city/ad11':'city/ad67'):movie?'aurix/media/motion/aurix-focus'+(portrait.matches?'-v':''):'';
+  const movie=id==='aurix';
+  const src=movie?'aurix/media/motion/aurix-focus'+(portrait.matches?'-v':''):'';
   const el=document.createElement('div');
-  el.className='frame '+id+(id==='aurix'?' hero':movie||id==='finance'?'':' artwork')+(i%2?' reverse':'');
+  el.className='frame '+id+(movie?' hero':id==='finance'?'':' artwork')+(i%2?' reverse':'');
   el.style.zIndex=i;
   if(id!=='aurix')el.style.backgroundColor=tint;
   if(id==='finance'){
@@ -60,7 +61,7 @@ function layer(i){
   }
   const img=new Image();
   img.alt='';
-  img.src=movie?src+(id==='etalon'?'.jpg':'.webp'):cover;
+  img.src=movie?src+'.webp':cover;
   if(!movie){
     const wash=img.cloneNode();
     wash.className='wash';
@@ -169,7 +170,7 @@ function go(i){
 }
 let viewportWidth=innerWidth;
 function resize(){
-  if(menu)for(const group of groups.values())group.open=innerWidth>=810;
+  if(menu)for(const group of groups.values())group.open=expandGroups();
   if(viewportWidth===innerWidth && matchMedia('(pointer:coarse)').matches){
     document.body.style.height=(last*stepHeight+innerHeight)+'px';
     return;
@@ -187,7 +188,7 @@ function showMenu(state){
   menu=state;
   if(menu){
     $('menu').scrollTop=0;
-    for(const group of groups.values())group.open=innerWidth>=810;
+    for(const group of groups.values())group.open=expandGroups();
   }
   $('menu').inert=!menu;
   $('open').inert=menu;
@@ -234,7 +235,9 @@ function route(){
   if(hash.startsWith('/')&&!hash.endsWith('/aurix')){location.replace('projects.html'+location.hash);return}
   if(['journal','ldm','mar','omega','ldm-city','mar-city','omega-city','digital','pens','cards','gifts','package','umbrella','flags','end'].includes(hash)){location.replace('aurix/index.html#'+hash);return}
   if(hash.endsWith('/aurix')){location.replace('aurix/index.html');return}
-  go(scenes.findIndex(s=>s.id===hash));
+  const index=scenes.findIndex(s=>s.id===hash);
+  if(hash&&index<0)history.replaceState(null,'',location.pathname+location.search);
+  go(index);
 }
 window.addEventListener('hashchange',route);
 history.scrollRestoration='manual';

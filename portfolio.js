@@ -89,11 +89,13 @@ function readRoute() {
     const [category, format, id] = location.hash.slice(2).split('/').map(decodeURIComponent);
     const section = categories[category];
     if (!location.hash.startsWith('#/') || !Object.hasOwn(categories, category)) return { view: 'home' };
+    if (!projects.some(entry => entry.category === category)) return { view: 'home' };
     const project = projects.find((entry) => entry.id === id && entry.category === category && entry.subcategory === (format || ''));
     if (project) return { view: 'detail', category, format, project };
+    if (id) return { view: 'home' };
     const hasFormats = Boolean(section.filters.length);
     if (hasFormats && !format) return { view: 'formats', category };
-    if (hasFormats && !formatsFor(category).includes(format)) return { view: 'formats', category };
+    if (format && !formatsFor(category).includes(format)) return { view: 'home' };
     return { view: 'projects', category, format: format || '' };
   } catch {
     return { view: 'home' };
@@ -102,10 +104,10 @@ function readRoute() {
 
 function formatsFor(category) {
   const { filters } = categories[category];
-  if (filters.length && projects.some((project) => project.category === category && !project.subcategory)) {
-    return [...filters, 'Другие'];
-  }
-  return filters;
+  const used = new Set(projects.filter(project => project.category === category).map(project => project.subcategory));
+  const active = filters.filter(format => used.has(format));
+  if (filters.length && used.has('')) active.push('Другие');
+  return active;
 }
 
 function parentPath(state) {
@@ -317,7 +319,6 @@ function renderIntro(copy) {
 }
 
 function visibleSlides() {
-  // The homepage omits SU Membership and Ecosystem; individual pages stay reachable.
   return route?.view === 'detail'
     ? originalSlides.filter((slide) => slide.project === route.project)
     : slides;
@@ -626,12 +627,9 @@ function install(data) {
     element.append(preview);
     return { element, preview, project, alt };
   });
-  // The landing reel and main gallery have one AI infographic cover.
-  // Membership and Ecosystem still have their own project detail pages.
-  slides = shuffleSlides(originalSlides.filter(({ project }) =>
-    project.title !== 'SU Membership' && project.title !== 'SU Ecosystem'
-  ));
+  slides = shuffleSlides([...originalSlides]);
   for (const [key, section] of Object.entries(categories)) {
+    if (!projects.some(project => project.category === key)) continue;
     const anchor = link(section.label, path(key));
     if (section.filters.length) {
       anchor.setAttribute('aria-controls', 'formats');
@@ -639,7 +637,18 @@ function install(data) {
     }
     categoryNav.append(anchor);
   }
+  const work = new URLSearchParams(location.search).get('work');
+  if (work === 'aurix') { location.replace('./aurix/index.html#film'); return; }
+  if (work === 'finance' && !location.hash) {
+    const fsw = projects.find(isFinance);
+    if (fsw) history.replaceState(null, '', fsw.href);
+  }
   const initialRoute = readRoute();
+  if ((work && (work !== 'finance' || !initialRoute.project || !isFinance(initialRoute.project)))
+      || (location.hash.startsWith('#/') && initialRoute.view === 'home')) {
+    location.replace('./');
+    return;
+  }
   if (initialRoute.view !== 'home' || motion.matches || !slides.some((slide) => slide.project.cover)) opening.cancel();
   render(initialRoute);
   if (page.hasAttribute('data-opening')) void opening.play(slides);
@@ -762,7 +771,7 @@ document.addEventListener('keydown', (event) => {
 
 async function start() {
   try {
-    const response = await fetch('./content.json', { cache: 'no-cache' });
+    const response = await fetch('./content.json?v=6', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Не удалось загрузить проекты.');
     install(normalize(await response.json()));
     if(new URLSearchParams(location.search).has("bio")){ opening.cancel(); cvDialog.showModal(); cvDialog.addEventListener("close",()=>location.href="./",{once:true}); }
