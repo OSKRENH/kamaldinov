@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Иван Камальдинов — коммуникационный дизайнер. Реклама, айдентика, издания и презентации.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Иван Камальдинов — портфолио</title>
+  <link rel="preload" href="./fonts/LTSuperior-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="./portfolio.css?v=a5-reader-1">
+  <link rel="stylesheet" href="./brandbooks.css?v=a5-reader-1">
+  <link rel="stylesheet" href="./a5-case.css?v=a5-studio-1">
+  <link rel="stylesheet" href="./opening.css?v=contrast-2">
+  <link rel="stylesheet" href="./gallery-transitions.css?v=gallery-hit-1">
+  <link rel="stylesheet" href="./gallery-interactions.css?v=a5-reader-1">
+  <link rel="stylesheet" href="./infographic-case.css?v=4">
+  <link rel="stylesheet" href="./finance-case.css?v=2">
+  <link rel="stylesheet" href="./city/style.css?v=1">
+  <script type="module" src="./portfolio.js?v=work2"></script>
+</head>
+<body>
+  <main class="portfolio" id="portfolio" data-view="home" data-opening="reel">
+    <figure class="image-field" aria-label="Изображения проектов">
+      <div class="opening-reel" aria-hidden="true"></div>
+      <div class="gallery-progress" aria-hidden="true"><div class="gallery-progress-fill"></div></div>
+    </figure>
+    <div class="gallery-hitarea" id="gallery-hitarea" aria-hidden="true">
+      <span class="gallery-cursor" id="gallery-cursor" aria-hidden="true">→</span>
+    </div>
+    <header>
+      <h1 class="name"><span class="given-name"><span>Иван</span></span> <span class="family-name"><span>Камальдинов</span></span></h1>
+      <h1 class="project-title" id="project-title" tabindex="-1" inert></h1>
+      <div class="top-action">
+        <button class="cv-button" type="button" aria-haspopup="dialog" aria-controls="cv"><span>CV</span></button>
+        <button class="detail-back" type="button" data-back inert>Назад</button>
+      </div>
+    </header>
+    <p class="intro" id="intro">Коммуникационный дизайнер с опытом работы более 15 лет. Разрабатываю рекламу, айдентику, цифровые и печатные продукты.
+Визуальный стиль, иерархия и системы, которые работают на любых носителях — от книжного разворота до рекламного щита.</p>
+
+    <div class="caption" id="caption">
+      <span id="slide-category"></span>
+      <a class="caption-link" id="caption-link" hidden>
+        <span id="slide-title"></span>
+      </a>
+    </div>
+    <div class="carousel-controls" aria-label="Карусель">
+      <div class="slide-counter" role="status" aria-live="polite" aria-atomic="true" aria-label="Номер изображения">
+        <span class="counter-window"><span class="counter-number">01</span></span><span class="counter-divider">/</span><span class="counter-total">15</span>
+      </div>
+    </div>
+    <span id="slide-status" class="visually-hidden" aria-live="polite"></span>
+
+    <nav class="categories menu" id="categories" aria-label="Разделы портфолио"></nav>
+    <nav class="formats menu" id="formats" aria-label="Форматы" inert></nav>
+    <nav class="projects menu" id="projects" aria-label="Проекты" inert></nav>
+    <div class="project-info" id="project-info" inert>
+      <p id="project-description"></p>
+      <a id="project-source" target="_blank" rel="noopener noreferrer" hidden>Открыть оригинал ↗</a>
+    </div>
+    <section id="brandbook" class="brandbook" aria-label="Страницы брендбука" hidden>
+      <div class="book-stage">
+        <button type="button" class="book-neighbor" data-book-step="-1" aria-label="Предыдущая страница"><span aria-hidden="true">←</span></button>
+        <button type="button" class="book-page" aria-label="Увеличить страницу"></button>
+        <button type="button" class="book-neighbor" data-book-step="1" aria-label="Следующая страница"><span aria-hidden="true">→</span></button>
+      </div>
+      <div class="book-tools">
+        <output class="book-counter" aria-label="Страница" aria-live="polite"></output>
+        <button class="book-enlarge" type="button">Увеличить ↗</button>
+      </div>
+      <nav class="book-strip" aria-label="Все страницы брендбука"></nav>
+    </section>
+    <section hidden class="etalon" aria-label="Эталон. Наружная реклама"></section>
+    <section class="a5-case" id="a5-case" aria-label="A5. Фирменный стиль" hidden></section>
+    <article class="finance-case" id="finance-case" aria-labelledby="fin-title" hidden></article>
+    <article class="infographic-case" id="infographic-case" aria-labelledby="infographic-title" hidden></article>
+    <template id="infographic-template">
+      <div class="infographic-backdrop" aria-hidden="true"></div>
+      <header class="ai-nav"><span>Singularity University</span><button data-back>Назад</button></header>
+      <section class="ai-intro">
+        <div class="ai-copy">
+          <h1 id="infographic-title" tabindex="-1">Инфографика<br>об ИИ</h1>
+          <p>Иван Камальдинов<br>Дизайн и вёрстка, 2019</p>
+        </div>
+        <figure class="infographic-cover"><img src="./images/cases/ai/vector/orbit.svg" width="720" height="538" alt="Робот и планеты на орбитальной платформе"></figure>
+        <button class="ai-jump" data-infographic-jump="ai-index">Все разделы ↓</button>
+      </section>
+      <figure class="ai-macro ai-detail"><img loading="lazy" src="./images/cases/ai/vector/icons.svg" width="1020" height="490" alt="Сетка пиктограмм с английскими подписями"></figure>
+      <section class="ai-symbols">
+        <div class="ai-line"><h2>Пиктограммы</h2><span>01 — 06</span></div>
+        <div class="ai-grid">
+          <button type="button" data-meaning="Система, рассчитанная на конкретную задачу, например игру в шахматы." aria-pressed="true"><img loading="lazy" src="./images/cases/ai/vector/narrow-ai.svg" width="196" height="144" alt=""><span>Узкий ИИ</span></button>
+          <button type="button" data-meaning="Идея системы, которая могла бы решать широкий круг разных задач." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/strong-ai.svg" width="196" height="144" alt=""><span>Сильный ИИ</span></button>
+          <button type="button" data-meaning="Системы, помогающие разбирать сложные задачи и находить закономерности в данных." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/cognitive-computing.svg" width="196" height="144" alt=""><span>Когнитивные вычисления</span></button>
+          <button type="button" data-meaning="Методы, с помощью которых компьютер учится на примерах." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/machine-learning.svg" width="196" height="144" alt=""><span>Машинное обучение</span></button>
+          <button type="button" data-meaning="Область машинного обучения, использующая многослойные нейронные сети." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/deep-learning.svg" width="196" height="144" alt=""><span>Глубокое обучение</span></button>
+          <button type="button" data-meaning="Массивы данных, которые в том числе используют для обучения моделей." aria-pressed="false"><img loading="lazy" src="./images/cases/ai/vector/big-data.svg" width="196" height="144" alt=""><span>Большие данные</span></button>
+        </div>
+        <p aria-live="polite">Система, рассчитанная на конкретную задачу, например игру в шахматы.</p>
+      </section>
+      <section class="ai-section" aria-label="Хронология">
+        <button type="button" class="ai-panel" data-plate="2" aria-label="Увеличить раздел «Хронология»"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Хронология"></button>
+      </section>
+      <figure class="ai-macro ai-years"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Фрагмент хронологии с извилистой линией времени"></figure>
+      <figure class="ai-macro ai-hands"><img loading="lazy" src="./images/cases/ai/vector/fingers.svg" width="780" height="440" alt="Две руки удерживают светящиеся кольца"></figure>
+      <section class="ai-section" aria-label="Профессии и отрасли">
+        <button type="button" class="ai-panel" data-plate="5" aria-label="Увеличить раздел «Профессии и отрасли»"><img loading="lazy" src="./images/cases/ai/vector/plate5.svg" width="1200" height="1560" alt="Профессии и отрасли"></button>
+      </section>
+      <figure class="ai-macro"><img loading="lazy" src="./images/cases/ai/vector/circuit.svg" width="560" height="430" alt="Модули в изометрии"></figure>
+      <section class="ai-index">
+        <div class="ai-line"><h2 id="ai-index" tabindex="-1">Разделы</h2><a class="infographic-source" target="_blank" rel="noopener noreferrer">Открыть PDF ↗</a></div>
+        <div class="ai-proof">
+          <button type="button" class="ai-panel" data-plate="0" aria-label="Увеличить раздел «Искусственный интеллект»"><img loading="lazy" src="./images/cases/ai/vector/plate0.svg" width="1200" height="1985" alt="Искусственный интеллект"></button>
+          <button type="button" class="ai-panel" data-plate="1" aria-label="Увеличить раздел «ИИ в повседневной жизни»"><img loading="lazy" src="./images/cases/ai/vector/plate1.svg" width="1200" height="1215" alt="ИИ в повседневной жизни"></button>
+          <button type="button" class="ai-panel" data-plate="2" aria-label="Увеличить раздел «Хронология»"><img loading="lazy" src="./images/cases/ai/vector/plate2.svg" width="1200" height="1650" alt="Хронология"></button>
+          <button type="button" class="ai-panel" data-plate="3" aria-label="Увеличить раздел «Прогнозы Рэя Курцвейла»"><img loading="lazy" src="./images/cases/ai/vector/plate3.svg" width="1200" height="1290" alt="Прогнозы Рэя Курцвейла"></button>
+          <button type="button" class="ai-panel" data-plate="4" aria-label="Увеличить раздел «Герои и злодеи»"><img loading="lazy" src="./images/cases/ai/vector/plate4.svg" width="1200" height="1610" alt="Герои и злодеи"></button>
+          <button type="button" class="ai-panel" data-plate="5" aria-label="Увеличить раздел «Профессии и отрасли»"><img loading="lazy" src="./images/cases/ai/vector/plate5.svg" width="1200" height="1560" alt="Профессии и отрасли"></button>
+          <button type="button" class="ai-panel" data-plate="6" aria-label="Увеличить раздел «Экономика»"><img loading="lazy" src="./images/cases/ai/vector/plate6.svg" width="1200" height="1240" alt="Экономика"></button>
+          <button type="button" class="ai-panel" data-plate="7" aria-label="Увеличить раздел «Ожидания и опасения»"><img loading="lazy" src="./images/cases/ai/vector/plate7.svg" width="1200" height="1370" alt="Ожидания и опасения"></button>
+        </div>
+      </section>
+      <footer class="ai-line"><span>Singularity University, 2019</span><button data-back>К проектам</button></footer>
+      <dialog class="ai-reader" aria-label="Разделы инфографики">
+        <div><button data-step="-1" aria-label="Предыдущий раздел">←</button><span></span><button data-step="1" aria-label="Следующий раздел">→</button><button data-close>Закрыть</button></div>
+        <img alt="">
+      </dialog>
+    </template>
+  </main>
+  <dialog id="a5-zoom" class="a5-zoom" aria-label="Страница руководства A5">
+    <form method="dialog">
+      <button value="close">Закрыть ×</button>
+      <button type="button" data-a5-zoom="-1" aria-label="Предыдущая страница">←</button>
+      <button type="button" data-a5-zoom="1" aria-label="Следующая страница">→</button>
+      <button type="button" data-a5-size aria-pressed="false">100%</button>
+      <output class="a5-zoom-label" aria-live="polite"></output>
+    </form>
+    <img alt="">
+  </dialog>
+
+  <dialog class="book-zoom" id="book-zoom" aria-label="Увеличенная страница">
+    <form method="dialog"><button type="submit" autofocus>Закрыть ×</button></form>
+  </dialog>
+
+  <dialog id="cv" aria-labelledby="cv-title">
+    <h2 id="cv-title">Иван Камальдинов</h2>
+    <p>Коммуникационный дизайнер. Более 15 лет в дизайне.</p>
+    <p>Айдентика, наружная и цифровая реклама, издания, презентации.</p>
+    <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
+  </dialog>
+</body>
+</html>

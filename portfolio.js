@@ -574,6 +574,11 @@ function navigate(href) {
 }
 
 function back() {
+  const work = new URLSearchParams(location.search).get('work');
+  if (work && route?.view === 'detail') {
+    location.href = './#' + encodeURIComponent(work);
+    return;
+  }
   if (!route || route.view === 'home') return;
   const previous = history.state?.portfolio ? history.state.from : undefined;
   if (previous !== undefined) {
@@ -760,6 +765,7 @@ async function start() {
     const response = await fetch('./content.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Не удалось загрузить проекты.');
     install(normalize(await response.json()));
+    if(new URLSearchParams(location.search).has("bio")){ opening.cancel(); cvDialog.showModal(); cvDialog.addEventListener("close",()=>location.href="./",{once:true}); }
   } catch (error) {
     console.error(error);
     install({ intro: document.querySelector('#intro').textContent, projects: [] });

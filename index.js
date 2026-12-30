@@ -1,60 +1,67 @@
-'use strict';
-const scenes = [
-  ['film','AURIX','Айдентика','Графический дизайн','Тиснение','motion/foil'],
-  ['journal','Ежедневники','AURIX','Фирменные предметы','Серия','studio/desk'],
-  ['ldm','Сити-виллы ЛДМ','AURIX','Печатные издания','Буклет','motion/turn'],
-  ['mar','Мариинка Deluxe','AURIX','Печатные издания','Переплёт','studio/cloth-mar'],
-  ['omega','Резиденция Омега','AURIX','Печатные издания','Альбом','studio/omega'],
-  ['ldm-city','Билборд ЛДМ','AURIX','Наружная реклама','Визуализация','city/ldm'],
-  ['mar-city','Ситиформат «Мариинка»','AURIX','Наружная реклама','Визуализация','city/mar'],
-  ['omega-city','Медиафасад «Омега»','AURIX','Наружная реклама','Визуализация','city/omega'],
-  ['digital','Баннеры ЛДМ','AURIX','Цифровая реклама','Адаптации','city/ldm-art'],
-  ['pens','Ручки','AURIX','Фирменные предметы','Гравировка','motion/chrome'],
-  ['cards','Кардхолдер','AURIX','Фирменные предметы','Кожа','motion/case'],
-  ['gifts','Стекло','AURIX','Фирменные предметы','Гравировка','studio/heel'],
-  ['package','Подарочная серия','AURIX','Упаковка','Пакет','studio/package'],
-  ['umbrella','Зонт-трость','AURIX','Фирменные предметы','Купол','studio/rain'],
-  ['flags','Флаги','AURIX','Айдентика','Серия','studio/flags'],
-  ['end','Discover Stars','AURIX','Айдентика','Ткань','motion/silk']
-];
+import {catalog} from './catalog.js';
+const scenes=await catalog().catch(()=>{
+  document.querySelector('main').innerHTML='<a href="projects.html">Открыть каталог проектов</a>';
+  throw Error('Не удалось загрузить каталог');
+});
 const $ = id => document.getElementById(id);
 const last = scenes.length - 1;
 const portrait = matchMedia('(orientation: portrait)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const pad = n => String(n).padStart(2,'0');
 const frames = new Map();
-const links = scenes.map(([id,title],i)=>{
+
+const groups=new Map();
+const links=scenes.map(({id,title,section},i)=>{
+  if(!groups.has(section)){
+    const group=document.createElement('details');
+    group.addEventListener('toggle',()=>{if(group.open&&innerWidth<810)for(const other of groups.values())if(other!==group)other.open=false});
+    const summary=document.createElement('summary');
+    summary.textContent=section;
+    group.append(summary);
+    groups.set(section,group);
+    $('links').append(group);
+  }
   const a=document.createElement('a');
   a.href='#'+id;
-  a.innerHTML='<small>'+pad(i+1)+'</small>'+title;
-  $('links').append(a);
+  const number=document.createElement('small');
+  number.textContent=pad(i+1);
+  a.append(number,title);
+  groups.get(section).append(a);
   return a;
 });
 let current=-1, position=0, raf=0, paused=reduced.matches, menu=false;
 function layer(i){
   if(frames.has(i))return frames.get(i);
-  const file=scenes[i][5], city=file.startsWith('city/');
-  const suffix=portrait.matches && i!==8 ? (city?'v':'-v') : '';
-  const src='aurix/media/'+file+suffix;
+  const {id,cover,tint}=scenes[i];
+  const movie=id==='aurix'||id==='etalon';
+  const src=id==='etalon'?(portrait.matches?'city/ad11':'city/ad67'):movie?'aurix/media/motion/foil'+(portrait.matches?'-v':''):'';
   const el=document.createElement('div');
-  el.className='frame'+(file.startsWith('studio/')||[2,9].includes(i)?' light':'');
-  if(i===0)el.classList.add('hero');
+  el.className='frame '+id+(id==='aurix'?' hero':movie?'':' artwork')+(i%2?' reverse':'');
   el.style.zIndex=i;
+  el.style.backgroundColor=tint;
   const img=new Image();
-  img.alt='';img.src=src+'.webp';
+  img.alt='';
+  img.src=movie?src+(id==='etalon'?'.jpg':'.webp'):cover;
+  if(!movie || id==='aurix'){
+    const wash=img.cloneNode();
+    wash.className='wash';
+    if(!movie)img.className='piece';
+    el.append(wash);
+  }
   el.append(img);
-  const entry={el,src,movie:!file.startsWith('studio/')};
+  const entry={el,src,movie,poster:img.src};
   frames.set(i,entry);
   $('stage').append(el);
   return entry;
 }
 function playback(entry,active){
+  entry.el.classList.toggle('moving',active&&!paused&&!menu&&!document.hidden);
   if(!entry.movie)return;
   const run=active && !paused && !menu && !document.hidden;
   if(run && !entry.video){
     const v=document.createElement('video');
     v.muted=true;v.playsInline=true;v.loop=true;
-    v.poster=entry.src+'.webp';
+    v.poster=entry.poster;
     v.src=entry.src+'.mp4';
     v.onerror=()=>v.hidden=true;
     entry.el.append(v);
@@ -67,14 +74,14 @@ function playback(entry,active){
 function caption(i){
   if(current===i)return;
   if(current>=0)links[current].removeAttribute('aria-current');
-  if(current>=0 && location.hash!=='#'+scenes[i][0]){
-    history.replaceState(null,'','#'+scenes[i][0]);
+  if(current>=0 && location.hash!=='#'+encodeURIComponent(scenes[i].id)){
+    history.replaceState(null,'','#'+encodeURIComponent(scenes[i].id));
   }
   current=i;
   links[i].setAttribute('aria-current','true');
-  const [id,title,brand,category,detail]=scenes[i];
-  $('open').href='aurix/index.html#'+id;
-  $('open').setAttribute('aria-label','Открыть кейс AURIX. '+title);
+  const {title,client,section,detail,href,full}=scenes[i];
+  $('open').href=href;
+  $('open').setAttribute('aria-label','Открыть проект '+full);
   const old=$('labels').lastElementChild;
   if(old){
     old.classList.remove('active');
@@ -83,7 +90,17 @@ function caption(i){
   }
   const label=document.createElement('div');
   label.className='label';
-  label.innerHTML='<div class="meta">'+[pad(i+1),brand,category,detail].map(t=>'<span>'+t+'</span>').join('')+'</div><h1>'+title+'</h1>';
+  const meta=document.createElement('div');
+  meta.className='meta';
+  const labelName=client===title?detail:client;
+  for(const text of [pad(i+1),labelName,section,client===title?client:detail]){
+    const span=document.createElement('span');
+    span.textContent=text;
+    meta.append(span);
+  }
+  const heading=document.createElement('h1');
+  heading.textContent=title;
+  label.append(meta,heading);
   $('labels').append(label);
   label.getBoundingClientRect();
   label.classList.add('active');
@@ -105,13 +122,15 @@ function paint(){
   }
   caption(fraction>=.15?i+1:i);
 }
-const actual=()=>Math.max(0,Math.min(last,scrollY/innerHeight));
+// Keep one scroll interval stable while the phone browser collapses its toolbar.
+let stepHeight=innerHeight;
+const actual=()=>Math.max(0,Math.min(last,scrollY/stepHeight));
 let stamp=0;
 function tick(t){
-  const target=actual(), dt=Math.max(1,Math.min(55,t-stamp));
+  const target=actual(), dt=Math.max(1,Math.min(100,t-stamp));
   stamp=t;
   const smooth=innerWidth>=1200&&!reduced.matches;
-  position=smooth?target+(position-target)*Math.exp(-dt/260):target;
+  position=smooth?target+(position-target)*Math.exp(-dt/390):target;
   if(Math.abs(target-position)<.0003)position=target;
   paint();
   raf=position===target?0:requestAnimationFrame(tick);
@@ -119,25 +138,30 @@ function tick(t){
 function go(i){
   i=Math.max(0,Math.min(last,i));
   cancelAnimationFrame(raf);raf=0;
-  scrollTo(0,i*innerHeight);
+  scrollTo(0,i*stepHeight);
   position=i;
   paint();
 }
 let viewportWidth=innerWidth;
 function resize(){
+  if(menu)for(const group of groups.values())group.open=innerWidth>=810;
   if(viewportWidth===innerWidth && matchMedia('(pointer:coarse)').matches){
-    document.body.style.height=scenes.length*innerHeight+'px';
-    scrollTo(0,position*innerHeight);
+    document.body.style.height=(last*stepHeight+innerHeight)+'px';
     return;
   }
   viewportWidth=innerWidth;
-  document.body.style.height=scenes.length*innerHeight+'px';
+  stepHeight=innerHeight;
+  document.body.style.height=scenes.length*stepHeight+'px';
   for(const entry of frames.values()){entry.video?.pause();entry.el.remove()}
   frames.clear();
   go(current<0?0:current);
 }
 function showMenu(state){
   menu=state;
+  if(menu){
+    $('menu').scrollTop=0;
+    for(const group of groups.values())group.open=innerWidth>=810;
+  }
   $('menu').inert=!menu;
   $('open').inert=menu;
   document.documentElement.classList.toggle('show',menu);
@@ -160,7 +184,7 @@ document.addEventListener('click',e=>{
     e.preventDefault();
     showMenu(false);
     history.replaceState(null,'',a.hash);
-    go(scenes.findIndex(s=>'#'+s[0]===a.hash));
+    go(scenes.findIndex(s=>s.id===decodeURIComponent(a.hash.slice(1))));
   } else if(menu&&!e.target.closest('header')){
     e.preventDefault();showMenu(false);
   }
@@ -171,7 +195,7 @@ window.addEventListener('keydown',e=>{
   const next={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];
   if(next){
     e.preventDefault();
-    scrollTo(0,Math.max(0,Math.min(last,Math.round(actual())+next))*innerHeight);
+    scrollTo(0,Math.max(0,Math.min(last,Math.round(actual())+next))*stepHeight);
   }else if(e.key===' '&&e.target===document.body){e.preventDefault();setPaused(!paused)}
 });
 window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
@@ -180,11 +204,13 @@ document.addEventListener('visibilitychange',paint);
 reduced.addEventListener('change',()=>setPaused(reduced.matches));
 function route(){
   const hash=decodeURI(location.hash.slice(1));
+  if(hash.startsWith('/')&&!hash.endsWith('/aurix')){location.replace('projects.html'+location.hash);return}
+  if(['journal','ldm','mar','omega','ldm-city','mar-city','omega-city','digital','pens','cards','gifts','package','umbrella','flags','end'].includes(hash)){location.replace('aurix/index.html#'+hash);return}
   if(hash.endsWith('/aurix')){location.replace('aurix/index.html');return}
-  go(scenes.findIndex(s=>s[0]===hash));
+  go(scenes.findIndex(s=>s.id===hash));
 }
 window.addEventListener('hashchange',route);
 history.scrollRestoration='manual';
-document.body.style.height=scenes.length*innerHeight+'px';
+document.body.style.height=scenes.length*stepHeight+'px';
 route();
 setPaused(paused);
