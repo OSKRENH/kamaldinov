@@ -87,7 +87,7 @@ function playback(entry,active){
     const v=document.createElement('video');
     v.muted=true;v.playsInline=true;v.loop=true;
     v.poster=entry.poster;
-    v.src=entry.src+'.mp4';
+    v.src=entry.src+'.mp4?v=10';
     v.onerror=()=>v.hidden=true;
     entry.el.append(v);
     entry.video=v;
