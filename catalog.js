@@ -4,7 +4,7 @@ import { normalize, categories } from './admin/model.js';
 const lineup = [
   ['aurix','AURIX','AURIX','#24123c'],
   ['etalon','Эталон','Эталон','#23242a'],
-  ['finance','The 5 Secrets','Financial Health','#971d13'],
+  ['finance','The 5 Secrets','Financial Social Work','#fc3c20'],
   ['a5','A5','A5','#736f68'],
   ['ai','Artificial Intelligence','AI & Big Data','#19172c'],
   ['spentys','Spentys','Spentys Playbook','#17374f'],
@@ -34,6 +34,6 @@ export async function catalog(){
     const route=[p.category,p.subcategory,slug(p)].map(encodeURIComponent).join('/');
     const href=id==='aurix'?'aurix/index.html#film':'projects.html?work='+encodeURIComponent(id)+'#/'+route;
     const cover=p.cover.replace('https://oskrenh.github.io/kamaldinov/','./');
-    return {id,title,tint,section,href,cover,client:p.client,detail:id==='aurix'?'Discover Stars':id==='etalon'?'Наружная реклама':p.subcategory||'Дизайн',full:p.title};
+    return {id,title,tint,section,href,cover,client:id==='finance'?'FSW':p.client,detail:id==='aurix'?'Discover Stars':id==='etalon'?'Наружная реклама':p.subcategory||'Дизайн',full:p.title};
   });
 }

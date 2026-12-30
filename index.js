@@ -1,4 +1,4 @@
-import {catalog} from './catalog.js';
+import {catalog} from './catalog.js?v=5';
 const scenes=await catalog().catch(()=>{
   document.querySelector('main').innerHTML='<a href="projects.html">Открыть каталог проектов</a>';
   throw Error('Не удалось загрузить каталог');
@@ -36,9 +36,28 @@ function layer(i){
   const movie=id==='aurix'||id==='etalon';
   const src=id==='etalon'?(portrait.matches?'city/ad11':'city/ad67'):movie?'aurix/media/motion/aurix-focus'+(portrait.matches?'-v':''):'';
   const el=document.createElement('div');
-  el.className='frame '+id+(id==='aurix'?' hero':movie?'':' artwork')+(i%2?' reverse':'');
+  el.className='frame '+id+(id==='aurix'?' hero':movie||id==='finance'?'':' artwork')+(i%2?' reverse':'');
   el.style.zIndex=i;
   if(id!=='aurix')el.style.backgroundColor=tint;
+  if(id==='finance'){
+    const canvas=document.createElement('canvas');
+    const entry={el,canvas,running:false};
+    frames.set(i,entry);
+    el.append(canvas);
+    $('stage').append(el);
+    import('./covers/fsw.js?v=1').then(({mount})=>{
+      if(!el.isConnected)return;
+      entry.motion=mount(canvas,reduced.matches);
+      entry.motion.play(entry.running);
+    }).catch(()=>{
+      if(!el.isConnected)return;
+      const fallback=new Image();
+      fallback.alt='';
+      fallback.src=cover;
+      canvas.replaceWith(fallback);
+    });
+    return entry;
+  }
   const img=new Image();
   img.alt='';
   img.src=movie?src+(id==='etalon'?'.jpg':'.webp'):cover;
@@ -55,9 +74,14 @@ function layer(i){
   return entry;
 }
 function playback(entry,active){
-  entry.el.classList.toggle('moving',active&&!paused&&!menu&&!document.hidden);
-  if(!entry.movie)return;
   const run=active && !paused && !menu && !document.hidden;
+  entry.el.classList.toggle('moving',run);
+  if(entry.canvas){
+    if(entry.running!==run)entry.motion?.play(run);
+    entry.running=run;
+    return;
+  }
+  if(!entry.movie)return;
   if(run && !entry.video){
     const v=document.createElement('video');
     v.muted=true;v.playsInline=true;v.loop=true;
@@ -89,7 +113,7 @@ function caption(i){
     setTimeout(()=>old.remove(),370);
   }
   const label=document.createElement('div');
-  label.className=scenes[i].id==='aurix'?'label aurix':'label';
+  label.className='label '+scenes[i].id;
   const meta=document.createElement('div');
   meta.className='meta';
   const labelName=client===title?detail:client;
@@ -110,6 +134,7 @@ function paint(){
   const i=Math.floor(x), fraction=x-i;
   for(const [n,entry] of frames){
     if(n<i-1||n>i+1){
+      entry.motion?.destroy();
       entry.video?.pause();
       entry.el.remove();
       frames.delete(n);
@@ -152,8 +177,10 @@ function resize(){
   viewportWidth=innerWidth;
   stepHeight=innerHeight;
   document.body.style.height=scenes.length*stepHeight+'px';
-  for(const entry of frames.values()){entry.video?.pause();entry.el.remove()}
-  frames.clear();
+  for(const [n,entry] of frames){
+    if(entry.canvas)continue; // Its own observer keeps the same animation time across rotations.
+    entry.video?.pause();entry.el.remove();frames.delete(n);
+  }
   go(current<0?0:current);
 }
 function showMenu(state){
