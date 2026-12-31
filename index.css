@@ -65,12 +65,12 @@ header{pointer-events:none}.bar,.show nav{pointer-events:auto}
 }
 .label:is(.aurix,.finance){top:auto;bottom:calc(12px + env(safe-area-inset-bottom));transform:none}
 .frame.finance:after{
- background:linear-gradient(#0005,transparent min(18%,112px),transparent calc(100% - min(38%,220px)),#0008 calc(100% - 65px),#0009)
+ background:linear-gradient(#0006,transparent 52px,transparent calc(100% - var(--caption,120px) - 12px),#0008 calc(100% - var(--caption,120px) * .63),#0009)
 }
-@media(max-width:1199px){.frame.hero{--caption:88px}}
+@media(max-width:1199px){.frame.hero,.frame.finance{--caption:88px}}
 @media(max-height:500px){
  .label:is(.aurix,.finance) h1{margin-top:5px;font-size:24px}
- .frame.hero{--caption:68px}
+ .frame.hero,.frame.finance{--caption:68px}
 }
 @media(orientation:portrait){
  .frame.hero:after{

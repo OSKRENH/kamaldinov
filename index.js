@@ -46,7 +46,7 @@ function layer(i){
     frames.set(i,entry);
     el.append(canvas);
     $('stage').append(el);
-    import('./covers/fsw.js?v=1').then(({mount})=>{
+    import('./covers/secrets.js?v=1').then(({mount})=>{
       if(!el.isConnected)return;
       entry.motion=mount(canvas,reduced.matches);
       entry.motion.play(entry.running);
